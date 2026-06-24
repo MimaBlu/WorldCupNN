@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NN Visualizer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    h1 {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      opacity: 0.5;
+    }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <h1>Sport Betting NN</h1>
+  <canvas id="nn"></canvas>
+
+  <script>
+    // ── INSERT YOUR LAYERS HERE ──────────────────────────────────────────────
+    const LAYERS = [3, 4, 4, 2];
+    // ── ACTIVE NODES (by index per layer) — empty = none active ─────────────
+    const ACTIVE = [
+      [],   // input layer
+      [],   // hidden 1
+      [],   // hidden 2
+      [],   // output
+    ];
+
+    // ── STYLE ────────────────────────────────────────────────────────────────
+    const NODE_R      = 16;
+    const H_GAP       = 160;
+    const V_GAP       = 68;
+    const BG          = "#000000";
+    const NODE_DARK   = "#111111";
+    const NODE_RIM    = "#444444";
+    const WHITE       = "#ffffff";
+    const WIRE        = "rgba(255,255,255,0.13)";
+
+    // ── SETUP ────────────────────────────────────────────────────────────────
+    const canvas   = document.getElementById("nn");
+    const ctx      = canvas.getContext("2d");
+    const nLayers  = LAYERS.length;
+    const maxNodes = Math.max(...LAYERS);
+    const PAD      = NODE_R * 5;
+
+    canvas.width  = (nLayers - 1) * H_GAP + PAD * 2;
+    canvas.height = (maxNodes - 1) * V_GAP + PAD * 2;
+
+    const pos = LAYERS.map((n, l) => {
+      const x = l * H_GAP + PAD;
+      const topOffset = ((maxNodes - n) / 2) * V_GAP;
+      return Array.from({ length: n }, (_, i) => ({
+        x,
+        y: topOffset + i * V_GAP + PAD
+      }));
+    });
+
+    // ── RENDER ───────────────────────────────────────────────────────────────
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = BG;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // wires
+      ctx.lineWidth = 1;
+      for (let l = 0; l < nLayers - 1; l++) {
+        for (const a of pos[l]) {
+          for (const b of pos[l + 1]) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = WIRE;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // nodes
+      for (let l = 0; l < nLayers; l++) {
+        for (let i = 0; i < LAYERS[l]; i++) {
+          const { x, y } = pos[l][i];
+          const active   = ACTIVE[l]?.includes(i);
+
+          if (active) {
+            ctx.shadowColor = WHITE;
+            ctx.shadowBlur  = 28;
+          }
+
+          // fill
+          ctx.beginPath();
+          ctx.arc(x, y, NODE_R, 0, Math.PI * 2);
+          ctx.fillStyle = active ? WHITE : NODE_DARK;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          // rim
+          ctx.beginPath();
+          ctx.arc(x, y, NODE_R, 0, Math.PI * 2);
+          ctx.strokeStyle = active ? WHITE : NODE_RIM;
+          ctx.lineWidth   = active ? 2 : 1;
+          ctx.stroke();
+
+          // outer ring on active
+          if (active) {
+            ctx.beginPath();
+            ctx.arc(x, y, NODE_R + 8, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(255,255,255,0.25)";
+            ctx.lineWidth   = 1;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    draw();
+  </script>
+</body>
+</html>
