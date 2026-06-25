@@ -4,9 +4,11 @@ from dotenv import load_dotenv
 import json
 import pandas as pd
 from datetime import date
-import sentiment 
+from rating import sentiment 
 
 ## Variables 
+ssL = []
+potiental_games = []
 
 load_dotenv()
 token = os.getenv("footballdata")
@@ -44,8 +46,8 @@ class NNBetting:
         } for row in TeamSpecific])
         return PL_Data
 
-    def matches(self, test_date="2024-12-26"):
-        r = requests.get(f"{base}/competitions/PL/matches", headers=headers, params={"dateFrom": test_date, "dateTo": test_date})
+    def matches(self, date = "2024-12-26"):
+        r = requests.get(f"{base}/competitions/PL/matches", headers=headers, params={"dateFrom": date, "dateTo": date})
         matches = r.json()["matches"]
         match_data = pd.DataFrame([{
             "home_team": row["homeTeam"]["name"],
@@ -55,14 +57,23 @@ class NNBetting:
         } for row in matches])
         return match_data
     
-
-
-    def analyze(self, team):
-        print(f"Analyzing team: {team}")
-        pass
-
 nn = NNBetting()
+sent = sentiment() 
 
-print(nn.matches())
-nn.analyze(nn.matches().iloc[0]["home_team"])
-nn.analyze(nn.matches().iloc[0]["away_team"])
+
+if nn.game.empty:
+    print("No matches today!")
+else:
+    for _, row in nn.game.iterrows():
+        home = row["home_team"]
+        away = row["away_team"]
+        home_ss = sentiment(home).gather_articles(home)
+        away_ss = sentiment(away).gather_articles(away)
+        ssL.append((home, away, home_ss + away_ss))
+
+    for home, away, score in ssL:
+        print(f"{home} vs {away}, sentiment: {score}")
+        if score > 0:
+            potiental_games.append((home, away))
+
+print(f"worthy games are as such and will be passed into the NN --> {potiental_games}")

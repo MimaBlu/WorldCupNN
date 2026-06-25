@@ -3,15 +3,15 @@ import numpy as np
 import random as rd
 
 
-class mnn:
+class MathNN:
     def __init__(self):
-        self.weights = np.random.uniform(-1, 1, size=3) # random weight initialization
+        pass
 
     def relu(self, x):
         return np.maximum(0, x)
     
     def weight_initialization(self):
-        pass
+        weights = np.random.uniform(-1, 1, size=3) # random weight initialization
 
     def weight_update(self):
         pass
