@@ -4,6 +4,11 @@
 ## -1, typically a lower table team w/out strong technical abilities, primarily rely on physicality and defense
 
 import os
+import requests
+from dotenv import load_dotenv
+load_dotenv()
+from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+
 
 
 PLAbility = {
@@ -34,9 +39,34 @@ PLAbility = {
 }
 
 basenews = "https://newsapi.org/v2"
-headersnews = {"X-Api-Key": os.getenv("NEWSAPI_KEY")}
+headersnews = {"x-api-key": os.getenv("news")}
 
 class sentiment: 
-    def __init__(self, team= NotImplementedError):
+    def __init__(self, team= "Arsenal"):
         self.team = team
         self.ability = PLAbility.get(team, 0)  # Default to 0 if team not found
+
+    def gather_articles(self):
+        import requests
+        from datetime import datetime, timedelta
+        today = datetime.now()
+        week_ago = today - timedelta(days=7)
+        q = f"{self.team} football OR {self.team} team performance OR {self.team} match analysis"
+        url = f"{basenews}/everything?q={q}&from={week_ago.date()}&to={today.date()}&sortBy=popularity&language=en"
+        r = requests.get(f"{url}", headers=headersnews)
+        return r.json().get("articles", [])
+    
+    def analyze_sentiment(self, text):
+        analyzer = SentimentIntensityAnalyzer()
+        sentscore = analyzer.polarity_scores(text)
+        print(sentscore)
+        return sentscore 
+
+sent     = sentiment()
+articles = sent.gather_articles()
+ss = 0
+for article in articles:
+    score = sent.analyze_sentiment(article["description"])
+    ss += score["compound"]
+
+print(f"the compounded score was {ss}")
