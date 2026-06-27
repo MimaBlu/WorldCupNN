@@ -22,6 +22,16 @@ baseapi = "https://v3.football.api-sports.io"
 headersapi = {"x-apisports-key": os.getenv("APISPORTS_KEY")}
 
 
+##  to switch comp 
+comp          = "WC"    # "PL" for Premier League
+season_games  = 7       # 38 for PL, 7 for WC
+api_league    = 1       # 39 for PL, 1 for WC (API-Football)
+api_season    = 2026   # year of testing
+
+
+
+
+
 class NNBetting:
     def __init__(self, team=None):
         #self.team = self.pull_info(team)
@@ -29,7 +39,7 @@ class NNBetting:
         self.PLdata = self.pull_league_data()
 
     def pull_league_data(self):
-        r = requests.get(f"{base}/competitions/WC/standings", headers=headers)
+        r = requests.get(f"{base}/competitions/{comp}/standings", headers=headers)
         TeamSpecific = r.json()["standings"][0]["table"]
 
         PL_Data = pd.DataFrame([{
@@ -51,7 +61,7 @@ class NNBetting:
     def availability(self, home, away, match_date="2024-12-26"):
 
         fixtures = requests.get(f"{baseapi}/fixtures", headers=headersapi, params={
-            "date": match_date, "league": 39, "season": 2024
+            "date": match_date, "league": api_league, "season": season_games
         }).json()["response"]
 
         fixture_id = None
@@ -100,10 +110,7 @@ class NNBetting:
             "actual_result":"",
         }])
         write_header = not os.path.exists(csv_path) or os.path.getsize(csv_path) == 0
-        row.to_csv(csv_path, mode="a", header=write_header, index=False)
-
-
-              
+        row.to_csv(csv_path, mode="a", header=write_header, index=False)  
 
 
 
@@ -116,7 +123,7 @@ class NNBetting:
 
         gap_above  = int(self.PLdata.iloc[pos - 2]["points"] - points) if pos > 1 else 0
         gap_below  = int(points - self.PLdata.iloc[pos]["points"]) if pos < 20 else 99
-        games_left = 38 - played
+        games_left = season_games - played
 
         gap_above  = float(np.tanh(-gap_above / 5))   # small gap = hungry to climb → near 1
         gap_below  = float(np.tanh(-gap_below / 5))   # small gap = scared of dropping → near 1
@@ -147,7 +154,7 @@ class NNBetting:
         }
 
     def matches(self, date=date.today().isoformat()):
-        r = requests.get(f"{base}/competitions/WC/matches", headers=headers, params={"dateFrom": date, "dateTo": date})
+        r = requests.get(f"{base}/competitions/{comp}/matches", headers=headers, params={"dateFrom": date, "dateTo": date})
         print(r.json())
         matches = r.json().get("matches", [])
         match_data = pd.DataFrame([{
@@ -163,46 +170,47 @@ sent = sentiment()
 
 
 
-# if nn.game.empty:
-#     print("No matches today!")
-# else: ## gather the data of new and media sentiment around each of the matches
-#     for _, row in nn.game.iterrows():
-#         home = row["home_team"]
-#         away = row["away_team"]
-#         all_around_ss = sentiment(home, away).gather_articles(home, away)
-#         home_ss = sentiment(home).gather_articles(home)
-#         away_ss = sentiment(away).gather_articles(away)
-#         ssL.append((home, away, home_ss, away_ss, all_around_ss))
-        
-#     for home, away, home_ss, away_ss, match_ss in ssL: 
-#         score = home_ss + away_ss
-#         print(f"{home} vs {away}, sentiment: {score}")
-#         if score >= 0:
-#             potiental_games.append((home, home_ss, away, away_ss, match_ss)) 
+if nn.game.empty:
+    print("No matches today!")
+else: ## gather the data of new and media sentiment around each of the matches
+    for _, row in nn.game.iterrows():
+        home = row["home_team"]
+        away = row["away_team"]
+        all_around_ss = sentiment(home, away).gather_articles(home, away)
+        home_ss = sentiment(home).gather_articles(home)
+        away_ss = sentiment(away).gather_articles(away)
+        ssL.append((home, away, home_ss, away_ss, all_around_ss))
+        break
 
-# print(f"worthy games are as such and will be passed into the NN --> {potiental_games}")
+    for home, away, home_ss, away_ss, match_ss in ssL: 
+        score = home_ss + away_ss
+        print(f"{home} vs {away}, sentiment: {score}")
+        if score >= 0:
+            potiental_games.append((home, home_ss, away, away_ss, match_ss)) 
 
-# for home, home_ss, away, away_ss, match_ss in potiental_games: 
-#     fixture_id, home_avail, away_avail = nn.availability(home, away)
+print(f"worthy games are as such and will be passed into the NN --> {potiental_games}")
 
-#     if fixture_id is None:
-#         print(f"No fixture found for {home} vs {away}")
-#         continue
+for home, home_ss, away, away_ss, match_ss in potiental_games: 
+    fixture_id, home_avail, away_avail = nn.availability(home, away)
 
-#     for team, ss, avail in ((home, home_ss, home_avail), (away, away_ss, away_avail)):
-#         stakes      = nn.stakes(team)
-#         home_stakes = nn.stakes(home)
-#         away_stakes = nn.stakes(away)
-#         parseteamL_matrix = [
-#             ss,       # team specific sentiment
-#             match_ss, # combined match sentiment (shared)
-#             avail,    # availability (-1 to 1)
-#             stakes,   # stakes 
-#         ]
-#         print(f"{team} matrix: {parseteamL_matrix}")
-#         #out1 = (np.dot(w(parseteamL_matrix)))
+    if fixture_id is None:
+        print(f"No fixture found for {home} vs {away}")
+        continue
 
-#     nn1_output = None  # placeholder until NN1 math is wired in
-#     nn.save_match(fixture_id, home, away, "2024-08-16",
-#                   home_ss, away_ss, home_avail, away_avail,
-#                   nn.stakes(home), nn.stakes(away), nn1_output)
+    for team, ss, avail in ((home, home_ss, home_avail), (away, away_ss, away_avail)):
+        stakes      = nn.stakes(team)
+        home_stakes = nn.stakes(home)
+        away_stakes = nn.stakes(away)
+        parseteamL_matrix = [
+            ss,       # team specific sentiment
+            match_ss, # combined match sentiment (shared)
+            avail,    # availability (-1 to 1)
+            stakes,   # stakes 
+        ]
+        print(f"{team} matrix: {parseteamL_matrix}")
+        #out1 = (np.dot(w(parseteamL_matrix)))
+
+    nn1_output = None  # placeholder until NN1 math is wired in
+    nn.save_match(fixture_id, home, away, "2024-08-16",
+                  home_ss, away_ss, home_avail, away_avail,
+                  nn.stakes(home), nn.stakes(away), nn1_output)
