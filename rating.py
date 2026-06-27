@@ -42,25 +42,29 @@ basenews = "https://newsapi.org/v2"
 headersnews = {"x-api-key": os.getenv("news")}
 
 class sentiment: 
-    def __init__(self, team = None):
+    def __init__(self, team = None, team2 = None):
         self.team = team
+        self.team2 = team2
         self.ability = PLAbility.get(team, 0)  # Default to 0 if team not found
 
-    def gather_articles(self, team):
+    def gather_articles(self, team, team2 = None ):
         import requests
         from datetime import datetime, timedelta
         ss = 0
         today = datetime.now()
         week_ago = today - timedelta(days=7)
-        q = f"{self.team} football OR {self.team} team performance OR {self.team} match analysis"
+        q = f"{self.team} football OR {self.team} team performance OR {self.team} match analysis OR {self.team} vs {self.team2}"
+        if self.team2:
+            q += f" OR {self.team} vs {self.team2}"
         url = f"{basenews}/everything?q={q}&from={week_ago.date()}&to={today.date()}&sortBy=popularity&language=en"
         r = requests.get(f"{url}", headers=headersnews)
         articles = r.json().get("articles", [])
         for article in articles:
-            score = sent.analyze_sentiment(article["description"])
+            score = self.analyze_sentiment(article["description"])
             ss += score["compound"]
         return ss
-    
+
+
     def analyze_sentiment(self, text):
         analyzer = SentimentIntensityAnalyzer()
         sentscore = analyzer.polarity_scores(text)
