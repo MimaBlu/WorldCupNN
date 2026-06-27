@@ -6,6 +6,7 @@ import pandas as pd
 from datetime import date
 from rating import sentiment 
 import numpy as np
+from pmath import MathNN as mnn
 
 ## Variables 
 ssL = []
@@ -28,7 +29,7 @@ class NNBetting:
         self.PLdata = self.pull_league_data()
 
     def pull_league_data(self):
-        r = requests.get(f"{base}/competitions/PL/standings", headers=headers)
+        r = requests.get(f"{base}/competitions/WC/standings", headers=headers)
         TeamSpecific = r.json()["standings"][0]["table"]
 
         PL_Data = pd.DataFrame([{
@@ -48,7 +49,7 @@ class NNBetting:
         return PL_Data
 
     def availability(self, home, away, match_date="2024-12-26"):
-        # step 1 — find fixture id by matching home/away team names
+
         fixtures = requests.get(f"{baseapi}/fixtures", headers=headersapi, params={
             "date": match_date, "league": 39, "season": 2024
         }).json()["response"]
@@ -106,20 +107,24 @@ class NNBetting:
 
 
 
-    def stakes(self, team, match_date="2024-12-26"):
+    def stakes(self, team, date=date.today().isoformat()):
         from datetime import datetime, timedelta
         row    = self.PLdata[self.PLdata["team"] == team].iloc[0]
         pos    = row["position"]
         points = row["points"]
         played = row["played"]
 
-        gap_above = (self.PLdata.iloc[pos - 2]["points"] - points) if pos > 1 else 0
-        gap_below = (points - self.PLdata.iloc[pos]["points"]) if pos < 20 else 99
+        gap_above  = int(self.PLdata.iloc[pos - 2]["points"] - points) if pos > 1 else 0
+        gap_below  = int(points - self.PLdata.iloc[pos]["points"]) if pos < 20 else 99
         games_left = 38 - played
+
+        gap_above  = float(np.tanh(-gap_above / 5))   # small gap = hungry to climb → near 1
+        gap_below  = float(np.tanh(-gap_below / 5))   # small gap = scared of dropping → near 1
+        games_left = round(1 / games_left, 4) if games_left > 0 else 1.0
 
         # check if team has another match this week
         team_id    = row["id"]
-        week_start = datetime.strptime(match_date, "%Y-%m-%d")
+        week_start = datetime.strptime(date, "%Y-%m-%d")
         week_end   = week_start + timedelta(days=6)
         r = requests.get(f"{base}/teams/{team_id}/matches", headers=headers, params={
             "dateFrom": week_start.date(),
@@ -128,17 +133,23 @@ class NNBetting:
         })
         week_matches   = r.json().get("matches", [])
         double_gameweek = len(week_matches) > 1
+        if double_gameweek == True:
+            double_gameweek = 1
+        else: 
+            double_gameweek = -1
+
 
         return {
             "gap_above":       gap_above,
             "gap_below":       gap_below,
-            "games_left":      games_left,
+            "games_left":      int(games_left),
             "double_gameweek": double_gameweek,
         }
 
-    def matches(self, date = "2024-12-26"):
-        r = requests.get(f"{base}/competitions/PL/matches", headers=headers, params={"dateFrom": date, "dateTo": date})
-        matches = r.json()["matches"]
+    def matches(self, date=date.today().isoformat()):
+        r = requests.get(f"{base}/competitions/WC/matches", headers=headers, params={"dateFrom": date, "dateTo": date})
+        print(r.json())
+        matches = r.json().get("matches", [])
         match_data = pd.DataFrame([{
             "home_team": row["homeTeam"]["name"],
             "away_team": row["awayTeam"]["name"],
@@ -151,45 +162,47 @@ nn = NNBetting()
 sent = sentiment() 
 
 
-if nn.game.empty:
-    print("No matches today!")
-else: ## gather the data of new and media sentiment around each of the matches
-    for _, row in nn.game.iterrows():
-        home = row["home_team"]
-        away = row["away_team"]
-        all_around_ss = sentiment(home, away).gather_articles(home, away)
-        home_ss = sentiment(home).gather_articles(home)
-        away_ss = sentiment(away).gather_articles(away)
-        ssL.append((home, away, home_ss, away_ss, all_around_ss))
 
-    for home, away, home_ss, away_ss, match_ss in ssL:
-        score = home_ss + away_ss
-        print(f"{home} vs {away}, sentiment: {score}")
-        if score > 0.5:
-            potiental_games.append((home, home_ss, away, away_ss, match_ss))
+# if nn.game.empty:
+#     print("No matches today!")
+# else: ## gather the data of new and media sentiment around each of the matches
+#     for _, row in nn.game.iterrows():
+#         home = row["home_team"]
+#         away = row["away_team"]
+#         all_around_ss = sentiment(home, away).gather_articles(home, away)
+#         home_ss = sentiment(home).gather_articles(home)
+#         away_ss = sentiment(away).gather_articles(away)
+#         ssL.append((home, away, home_ss, away_ss, all_around_ss))
+        
+#     for home, away, home_ss, away_ss, match_ss in ssL: 
+#         score = home_ss + away_ss
+#         print(f"{home} vs {away}, sentiment: {score}")
+#         if score >= 0:
+#             potiental_games.append((home, home_ss, away, away_ss, match_ss)) 
 
-print(f"worthy games are as such and will be passed into the NN --> {potiental_games}")
+# print(f"worthy games are as such and will be passed into the NN --> {potiental_games}")
 
-for home, home_ss, away, away_ss, match_ss in potiental_games:
-    fixture_id, home_avail, away_avail = nn.availability(home, away)
+# for home, home_ss, away, away_ss, match_ss in potiental_games: 
+#     fixture_id, home_avail, away_avail = nn.availability(home, away)
 
-    if fixture_id is None:
-        print(f"No fixture found for {home} vs {away}")
-        continue
+#     if fixture_id is None:
+#         print(f"No fixture found for {home} vs {away}")
+#         continue
 
-    for team, ss, avail in ((home, home_ss, home_avail), (away, away_ss, away_avail)):
-        stakes      = nn.stakes(team)
-        home_stakes = nn.stakes(home)
-        away_stakes = nn.stakes(away)
-        parseteamL_matrix = [
-            ss,       # team specific sentiment
-            match_ss, # combined match sentiment (shared)
-            avail,    # availability (-1 to 1)
-            stakes,   # stakes 
-        ]
-        print(f"{team} matrix: {parseteamL_matrix}")
+#     for team, ss, avail in ((home, home_ss, home_avail), (away, away_ss, away_avail)):
+#         stakes      = nn.stakes(team)
+#         home_stakes = nn.stakes(home)
+#         away_stakes = nn.stakes(away)
+#         parseteamL_matrix = [
+#             ss,       # team specific sentiment
+#             match_ss, # combined match sentiment (shared)
+#             avail,    # availability (-1 to 1)
+#             stakes,   # stakes 
+#         ]
+#         print(f"{team} matrix: {parseteamL_matrix}")
+#         #out1 = (np.dot(w(parseteamL_matrix)))
 
-    nn1_output = None  # placeholder until NN1 math is wired in
-    nn.save_match(fixture_id, home, away, "2024-12-26",
-                  home_ss, away_ss, home_avail, away_avail,
-                  nn.stakes(home), nn.stakes(away), nn1_output)
+#     nn1_output = None  # placeholder until NN1 math is wired in
+#     nn.save_match(fixture_id, home, away, "2024-08-16",
+#                   home_ss, away_ss, home_avail, away_avail,
+#                   nn.stakes(home), nn.stakes(away), nn1_output)

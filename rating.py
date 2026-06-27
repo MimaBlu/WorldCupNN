@@ -47,13 +47,13 @@ class sentiment:
         self.team2 = team2
         self.ability = PLAbility.get(team, 0)  # Default to 0 if team not found
 
-    def gather_articles(self, team, team2 = None ):
+    def gather_articles(self, team, team2=None):
         import requests
         from datetime import datetime, timedelta
         ss = 0
-        today = datetime.now()
+        today    = datetime.now()
         week_ago = today - timedelta(days=7)
-        q = f"{self.team} football OR {self.team} team performance OR {self.team} match analysis OR {self.team} vs {self.team2}"
+        q = f"{self.team} football OR {self.team} team performance OR {self.team} match analysis"
         if self.team2:
             q += f" OR {self.team} vs {self.team2}"
         url = f"{basenews}/everything?q={q}&from={week_ago.date()}&to={today.date()}&sortBy=popularity&language=en"
@@ -62,6 +62,7 @@ class sentiment:
         for article in articles:
             score = self.analyze_sentiment(article["description"])
             ss += score["compound"]
+        print(f"ss is {ss}")
         return ss
 
 
