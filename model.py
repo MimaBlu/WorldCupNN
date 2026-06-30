@@ -1,3 +1,38 @@
+# def availability(self, home, away, match_date="2024-12-26"):
+
+#         fixtures = requests.get(f"{baseapi}/fixtures", headers=headersapi, params={
+#             "date": match_date, "league": api_league, "season": api_season
+#         }).json()["response"]
+
+#         for f in fixtures:
+#             print(f["teams"]["home"]["name"], "vs", f["teams"]["away"]["name"])
+
+#         fixture_id = None
+#         for f in fixtures:
+#             if f["teams"]["home"]["name"] == home and f["teams"]["away"]["name"] == away:
+#                 fixture_id = f["fixture"]["id"]
+#                 print(f"fixtures as such {fixture_id}")
+#                 break
+
+#         if not fixture_id:
+#             return None, 0.0, 0.0
+
+#         # step 2 — injuries
+#         injured = requests.get(f"{baseapi}/injuries", headers=headersapi, params={"fixture": fixture_id}).json()["response"]
+
+#         home_missing, away_missing = 0, 0
+#         for p in injured:
+#             if p["team"]["name"] == home:
+#                 home_missing += 1
+#             else:
+#                 away_missing += 1
+
+#         # more missing players = worse availability, tanh keeps it -1 to 1
+#         home_avail = float(np.tanh(-home_missing / 3))
+#         away_avail = float(np.tanh(-away_missing / 3))
+
+#         return fixture_id, home_avail, away_avail
+
 import os
 import requests
 from dotenv import load_dotenv
@@ -6,7 +41,7 @@ import pandas as pd
 from datetime import date
 from rating import sentiment 
 import numpy as np
-from pmath import MathNN as mnn
+from pmath import MathNN
 
 ## Variables 
 ssL = []
@@ -19,7 +54,7 @@ base    = "https://api.football-data.org/v4"
 headers = {"X-Auth-Token": token}
 
 baseapi = "https://v3.football.api-sports.io"
-headersapi = {"x-apisports-key": os.getenv("APISPORTS_KEY")}
+headersapi = {"x-apisports-key": os.getenv("footballapi")}
 
 
 ##  to switch comp 
@@ -58,36 +93,14 @@ class NNBetting:
         } for row in TeamSpecific])
         return PL_Data
 
-    def availability(self, home, away, match_date="2024-12-26"):
+    def availability(self, home, away):
+        match = self.game[(self.game["home_team"] == home) & (self.game["away_team"] == away)]
+        if match.empty:
+            print(f"No fixture found for {home} vs {away}")
+            return None, 0.0, 0.0
 
-        fixtures = requests.get(f"{baseapi}/fixtures", headers=headersapi, params={
-            "date": match_date, "league": api_league, "season": season_games
-        }).json()["response"]
-
-        fixture_id = None
-        for f in fixtures:
-            if f["teams"]["home"]["name"] == home and f["teams"]["away"]["name"] == away:
-                fixture_id = f["fixture"]["id"]
-                break
-
-        if not fixture_id:
-            return None, None, None
-
-        # step 2 — injuries
-        injured = requests.get(f"{baseapi}/injuries", headers=headersapi, params={"fixture": fixture_id}).json()["response"]
-
-        home_missing, away_missing = 0, 0
-        for p in injured:
-            if p["team"]["name"] == home:
-                home_missing += 1
-            else:
-                away_missing += 1
-
-        # more missing players = worse availability, tanh keeps it -1 to 1
-        home_avail = float(np.tanh(-home_missing / 3))
-        away_avail = float(np.tanh(-away_missing / 3))
-
-        return fixture_id, home_avail, away_avail
+        fixture_id = int(match.iloc[0]["fixture_id"])
+        return fixture_id, 0.0, 0.0
 
     def save_match(self, fixture_id, home, away, match_date, home_ss, away_ss,
                    home_avail, away_avail, home_stakes, away_stakes, nn1_output):
@@ -116,7 +129,11 @@ class NNBetting:
 
     def stakes(self, team, date=date.today().isoformat()):
         from datetime import datetime, timedelta
-        row    = self.PLdata[self.PLdata["team"] == team].iloc[0]
+        match = self.PLdata[self.PLdata["team"] == team]
+        if match.empty:
+            print("printing neutral values")
+            return {"gap_above": 0.0, "gap_below": 0.0, "games_left": 0.0, "double_gameweek": -1}
+        row    = match.iloc[0]
         pos    = row["position"]
         points = row["points"]
         played = row["played"]
@@ -158,17 +175,17 @@ class NNBetting:
         print(r.json())
         matches = r.json().get("matches", [])
         match_data = pd.DataFrame([{
+            "fixture_id": row["id"],
             "home_team": row["homeTeam"]["name"],
             "away_team": row["awayTeam"]["name"],
             "date": row["utcDate"],
-            "status": row["status"], 
+            "status": row["status"],
         } for row in matches])
         return match_data
     
 nn = NNBetting()
 sent = sentiment() 
-
-
+mnn = MathNN()
 
 if nn.game.empty:
     print("No matches today!")
@@ -205,12 +222,13 @@ for home, home_ss, away, away_ss, match_ss in potiental_games:
             ss,       # team specific sentiment
             match_ss, # combined match sentiment (shared)
             avail,    # availability (-1 to 1)
-            stakes,   # stakes 
+            #stakes,   # stakes 
         ]
         print(f"{team} matrix: {parseteamL_matrix}")
-        #out1 = (np.dot(w(parseteamL_matrix)))
+        nn1_output = mnn.layer_calculate(parseteamL_matrix)
+        print(f"nn1 output is as such {nn1_output}")
 
-    nn1_output = None  # placeholder until NN1 math is wired in
-    nn.save_match(fixture_id, home, away, "2024-08-16",
-                  home_ss, away_ss, home_avail, away_avail,
-                  nn.stakes(home), nn.stakes(away), nn1_output)
+    # nn.save_match(fixture_id, home, away, "2024-08-16",
+    #               home_ss, away_ss, home_avail, away_avail,
+    #               nn.stakes(home), nn.stakes(away), nn1_output)
+

@@ -12,20 +12,31 @@ class MathNN:
     def relu(self, x):
         return np.maximum(0, x)
     
+    def layer_calculate(self, x):
+        w = self.load_weights()
+        if w is None:
+            print("new weights are being intialized")
+            self.weight_initialization()
+        return mnn.relu(np.dot(self.weights, x))
+        
     def weight_initialization(self):
         self.weights = np.random.uniform(-1, 1, size=3)
         row = pd.DataFrame([{"type": "weights", "weights": self.weights.tolist()}])
         write_header = not os.path.exists("WeightNData.csv") or os.path.getsize("WeightNData.csv") == 0
         row.to_csv("WeightNData.csv", mode="a", header=write_header, index=False)
         print(f"Weights initialized: {self.weights}")
+        return self.weights
 
     def load_weights(self):
+        if not os.path.exists("WeightNData.csv") or os.path.getsize("WeightNData.csv") == 0:
+            return None
         df = pd.read_csv("WeightNData.csv")
         self.weights = np.array(ast.literal_eval(df[df["type"] == "weights"].iloc[-1]["weights"]))
         print(f"Weights loaded: {self.weights}")
-
+        return self.weights
+    
     def weight_update(self):
-        pass
+        print("Cool!")
 
     def gradient(self, x):
         pass
@@ -34,5 +45,7 @@ class MathNN:
         self.input = x
         return self.relu(np.dot(self.weights, x))
 
+    def loss_function():
+        pass
 mnn = MathNN()
 
