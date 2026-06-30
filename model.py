@@ -180,7 +180,7 @@ class NNBetting:
             "away_team": row["awayTeam"]["name"],
             "date": row["utcDate"],
             "status": row["status"],
-        } for row in matches])
+        } for row in matches if row["status"] != "FINISHED"])
         return match_data
     
 nn = NNBetting()

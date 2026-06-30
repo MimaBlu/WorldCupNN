@@ -17,7 +17,7 @@ class MathNN:
         if w is None:
             print("new weights are being intialized")
             self.weight_initialization()
-        return mnn.relu(np.dot(self.weights, x))
+        return mnn.relu(np.dot(self.weights, x)), np.dot(self.weights, x)
         
     def weight_initialization(self):
         self.weights = np.random.uniform(-1, 1, size=3)
