@@ -41,14 +41,21 @@ class MathNN:
     def forward(self, x):
         self.input = x
         return self.relu(np.dot(self.weights, x))
+    
+    def backpropagation(self, nn1_output, dw_gradient):
+        pass
 
     def loss_function(self, x_predic, y_true): ## will use a MSE loss function   
         BCE = -(y_true * np.log(x_predic) + (1 - y_true) * np.log(1 - x_predic))
         return BCE
     
-    def gradient(self, w, nn1_output):
-        dl = (())
-        dw
+    def gradient(self, w, y_predic, y_true):
+        dsdx = (y_predic * (1 - y_predic))
+        dldx = ((y_predic - y_true) / (y_predic * (1 - y_predic)))
+        gradient_weight = dsdx * dldx
+        dw_gradient = (gradient_weight * w)
+        return dw_gradient
+
 mnn = MathNN()
 
  

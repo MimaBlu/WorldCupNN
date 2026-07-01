@@ -46,6 +46,8 @@ from pmath import MathNN
 ## Variables 
 ssL = []
 potiental_games = []
+LR = 0.1
+
 
 load_dotenv()
 token = os.getenv("footballdata")
@@ -224,11 +226,46 @@ for home, home_ss, away, away_ss, match_ss in potiental_games:
             avail,    # availability (-1 to 1)
             #stakes,   # stakes 
         ]
+        parseteamL_matrix = np.array([ss, match_ss, avail])
         print(f"{team} matrix: {parseteamL_matrix}")
         nn1_output = mnn.layer_calculate(parseteamL_matrix)
         print(f"nn1 output is as such {nn1_output}")
 
-    # nn.save_match(fixture_id, home, away, "2024-08-16",
-    #               home_ss, away_ss, home_avail, away_avail,
-    #               nn.stakes(home), nn.stakes(away), nn1_output)
+grad = mnn.gradient(parseteamL_matrix, 0.5, 1)
+gradFinal = grad * LR
+print(f"gradient is as such {gradFinal}")
+
+
+# Three issues:
+
+# 1. nn1_output is a tuple — layer_calculate is returning two values somehow. Should just return one sigmoid value.
+
+# 2. Gradient is outside the loop — line 234 only runs once after the loop ends, using whatever parseteamL_matrix was last. It should be inside the loop per team.
+
+# 3. parseteamL_matrix defined twice — lines 223-228 build a list, then line 229 overwrites it as an array. Just keep line 229, delete lines 223-228.
+
+# 4. y_predic = 0.5 is hardcoded — it should be the actual nn1_output from line 231.
+
+# The loop should look like:
+
+
+# for team, ss, avail in ((home, home_ss, home_avail), (away, away_ss, away_avail)):
+#     stakes = nn.stakes(team)
+#     parseteamL_matrix = np.array([ss, match_ss, avail])
+#     print(f"{team} matrix: {parseteamL_matrix}")
+#     nn1_output = mnn.layer_calculate(parseteamL_matrix)
+#     print(f"nn1 output is as such {nn1_output}")
+#     grad = mnn.gradient(parseteamL_matrix, nn1_output, 1)
+#     gradFinal = grad * LR
+#     print(f"gradient is as such {gradFinal}")
+# The tuple output suggests it's returning two things.
+
+
+# 1. Line 20 — you're returning two values intentionally (relu output + raw dot product). But NN1 should end with sigmoid, not ReLU. 
+
+
+# return 1 / (1 + np.exp(-np.dot(self.weights, x)))
+# One value, sigmoid output between 0-1.
+
+# 2.  use np.array. Delete lines 223-228 (the list), keep only line 229.
 
