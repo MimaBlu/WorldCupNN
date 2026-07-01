@@ -38,14 +38,17 @@ class MathNN:
     def weight_update(self):
         print("Cool!")
 
-    def gradient(self, x):
-        pass
-
     def forward(self, x):
         self.input = x
         return self.relu(np.dot(self.weights, x))
 
-    def loss_function():
-        pass
+    def loss_function(self, x_predic, y_true): ## will use a MSE loss function   
+        BCE = -(y_true * np.log(x_predic) + (1 - y_true) * np.log(1 - x_predic))
+        return BCE
+    
+    def gradient(self, w, nn1_output):
+        dl = (())
+        dw
 mnn = MathNN()
 
+ 
