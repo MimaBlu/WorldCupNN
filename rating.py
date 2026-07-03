@@ -65,7 +65,6 @@ class sentiment:
         print(f"ss is {ss}")
         return ss
 
-
     def analyze_sentiment(self, text):
         analyzer = SentimentIntensityAnalyzer()
         sentscore = analyzer.polarity_scores(text)

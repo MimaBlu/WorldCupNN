@@ -48,7 +48,6 @@ ssL = []
 potiental_games = []
 LR = 0.1
 
-
 load_dotenv()
 token = os.getenv("footballdata")
 
@@ -215,34 +214,28 @@ for home, home_ss, away, away_ss, match_ss in potiental_games:
     if fixture_id is None:
         print(f"No fixture found for {home} vs {away}")
         continue
-
+ 
     for team, ss, avail in ((home, home_ss, home_avail), (away, away_ss, away_avail)):
         stakes      = nn.stakes(team)
         home_stakes = nn.stakes(home)
         away_stakes = nn.stakes(away)
-        parseteamL_matrix = [
-            ss,       # team specific sentiment
-            match_ss, # combined match sentiment (shared)
-            avail,    # availability (-1 to 1)
-            #stakes,   # stakes 
-        ]
         parseteamL_matrix = np.array([ss, match_ss, avail])
+        nodes = len(parseteamL_matrix)
         print(f"{team} matrix: {parseteamL_matrix}")
-        nn1_output = mnn.layer_calculate(parseteamL_matrix)
+        nn1_output = (mnn.layer_calculate(parseteamL_matrix, nodes))
         print(f"nn1 output is as such {nn1_output}")
+        #nn.backpropagate(parseteamL_matrix, nn1_output, 1) # our two functions to pull via chain rule : sigmoid and BCE
 
-grad = mnn.gradient(parseteamL_matrix, 0.5, 1)
-gradFinal = grad * LR
-print(f"gradient is as such {gradFinal}")
+
 
 
 # Three issues:
 
-# 1. nn1_output is a tuple — layer_calculate is returning two values somehow. Should just return one sigmoid value.
+# 1. nn1_output is a tuple layer_calculate is returning two values somehow. Should just return one sigmoid value.
 
-# 2. Gradient is outside the loop — line 234 only runs once after the loop ends, using whatever parseteamL_matrix was last. It should be inside the loop per team.
+# 2. Gradient is outside the loop line 234 only runs once after the loop ends, using whatever parseteamL_matrix was last. It should be inside the loop per team.
 
-# 3. parseteamL_matrix defined twice — lines 223-228 build a list, then line 229 overwrites it as an array. Just keep line 229, delete lines 223-228.
+# 3. parseteamL_matrix defined twice lines 223-228 build a list, then line 229 overwrites it as an array. Just keep line 229, delete lines 223-228.
 
 # 4. y_predic = 0.5 is hardcoded — it should be the actual nn1_output from line 231.
 

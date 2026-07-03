@@ -1,3 +1,45 @@
+# old code         #df.append(row, ignore_index=True)
+        # if not os.path.exists("WeightNData.csv") or os.path.getsize("WeightNData.csv") == 0:
+        #     return None, None
+        # if os.path.exists("WeightNData.csv"):
+        #     df = pd.read_csv("WeightNData.csv")
+        #     wH = df[df["type"] == "weights1"].iloc[-1]["weights"]
+        #     wO = df[df["type"] == "weights2"].iloc[-1]["weights"]
+        #     if pd.isna(wH):
+        #         return None, None
+        #     if pd.isna(wO) and not pd.isna(wH):
+        #         return np.array(ast.literal_eval(wH)), None           
+        #     else: return np.array(ast.literal_eval(wH)), np.array(ast.literal_eval(wO))
+         # print(f"weights loaded: {wH} and {wO}")
+        # if wH is None:
+        #     print("new weights are being intialized for wH")
+        #     wH = self.weight_initialization()
+        #     np.savetxt("WeightOutput.csv", wH, delimiter=",")
+        # elif wO is None:
+        #     print("new weights are being intialized for wO")
+        #     wO = self.weight_initialization()
+        #     np.savetxt("WeightOutput.csv", wO, delimiter=",")
+        # g = mnn.relu(np.dot(wH, x))
+        # print(f"calculated g: {g}")
+        # output1 = mnn.sigmoid(g)
+        # print(f"calculated output: {output1}")
+        # return output1
+# if self.weights1 is None:
+        #     self.weights1 = np.random.uniform(-1, 1, size=3)
+        #     row = pd.DataFrame([{"type": "weights1", "weights": self.weights1.tolist()}])
+        #     write_header = not os.path.exists("WeightNData.csv") or os.path.getsize("WeightNData.csv") == 0
+        #     row.to_csv("WeightNData.csv", mode="a", header=write_header, index=False)
+        #     print(f"Weights initialized: {self.weights1} and {self.weights2}")
+        #     return self.weights1
+        
+        # if self.weights2 is None:
+        #     self.weights2 = np.random.uniform(-1, 1, size=3)
+        #     row = pd.DataFrame([{"type": "weights2", "weights": self.weights2.tolist()}])
+        #     write_header = not os.path.exists("WeightNData.csv") or os.path.getsize("WeightNData.csv") == 0
+        #     row.to_csv("WeightNData.csv", mode="a", header=write_header, index=False)
+        #     print(f"Weights initialized: {self.weights1} and {self.weights2}")
+        #     return self.weights2
+        
 import math
 import numpy as np 
 import random as rd
@@ -9,32 +51,74 @@ class MathNN:
     def __init__(self):
         pass
 
+    def sigmoid(self, x):
+        sigmoid_func = 1 / (1 + np.exp(-x))
+        return sigmoid_func
+    
     def relu(self, x):
         return np.maximum(0, x)
     
-    def layer_calculate(self, x):
-        w = self.load_weights()
-        if w is None:
-            print("new weights are being intialized")
-            self.weight_initialization()
-        return mnn.relu(np.dot(self.weights, x)), np.dot(self.weights, x)
-        
-    def weight_initialization(self):
-        self.weights = np.random.uniform(-1, 1, size=3)
-        row = pd.DataFrame([{"type": "weights", "weights": self.weights.tolist()}])
-        write_header = not os.path.exists("WeightNData.csv") or os.path.getsize("WeightNData.csv") == 0
-        row.to_csv("WeightNData.csv", mode="a", header=write_header, index=False)
-        print(f"Weights initialized: {self.weights}")
-        return self.weights
+    def layer_calculate(self, matrix, nodes):
+        weights = self.load_weights(nodes, 1)
+        w = np.array(ast.literal_eval(weights))
+        print(f"weight is {w}")
+        layer1 = self.relu(np.dot(w, matrix))
+        weights_O = mnn.load_weights(len(layer1), 0)
+        output = self.sigmoid(np.dot(weights_O, layer1))
+        return output 
 
-    def load_weights(self):
-        if not os.path.exists("WeightNData.csv") or os.path.getsize("WeightNData.csv") == 0:
-            return None
-        df = pd.read_csv("WeightNData.csv")
-        self.weights = np.array(ast.literal_eval(df[df["type"] == "weights"].iloc[-1]["weights"]))
-        print(f"Weights loaded: {self.weights}")
-        return self.weights
-    
+    def weight_initialization(self, nodes, x):
+        if x == 1:
+            df = pd.read_csv("WeightNData.csv")
+            df = df.drop("weights", axis=1)
+            df = df.drop('type', axis=1)
+            for i in range(nodes):
+                new_weights = np.random.uniform(-1, 1, size=nodes)
+                row = pd.DataFrame([{"node": i, "weights": new_weights.tolist()}])
+                write_header = not os.path.exists("WeightNData.csv") or os.path.getsize("WeightNData.csv") == 0
+                row.to_csv("WeightNData.csv", mode="a", header=write_header, index=False)
+                print(f"Weights initialized for node {i}: {new_weights}")
+            return new_weights, df
+        if x == 0:
+            Odf = pd.read_csv("WeightNData.csv")
+            Odf = Odf.drop("weightsO", axis=1)
+            Odf = Odf.drop('Otype', axis=1)
+            print(f"Output layer remains removed: {Odf}")
+            new_weights = np.random.uniform(-1, 1, size=nodes)
+            row = pd.DataFrame([{"node": i, "weightsO": new_weights.tolist()}])
+            write_header = not os.path.exists("WeightNData.csv") or os.path.getsize("WeightNData.csv") == 0
+            row.to_csv("WeightNData.csv", mode="a", header=write_header, index=False)
+            print(f"Weights initialized for output layer: {new_weights}")
+            return Odf
+        else: 
+            print("Unknown x value, weights not initialized.")
+        
+    def load_weights(self, nodes, x):
+        if x == 1:
+            weights = pd.read_csv("WeightNData.csv")
+            if len(weights) != nodes:
+                print(f"Node count {nodes} does not match DataFrame length, renewing weights...")
+                self.weight_initialization(nodes, 1)
+            else:
+                for i, row in weights.iterrows():
+                    if pd.isna(row["type"]):
+                        print(f"Row {i} has a missing 'type', renewing weight...")
+                        new_df =self.weight_initialization(nodes, 1)
+                        return new_df
+                    else:
+                        print(f"Node type '{row['type']}' found at row {i}, loading weight...")
+                        pass
+
+                return weights
+        if x == 0:
+            Odf = pd.read_csv("WeightNData.csv")
+            if Odf.empty:
+                print("No weights found for output layer, initializing...")
+                self.weight_initialization(nodes, 0)
+            else:
+                print(f"Weights for output layer loaded successfully.{Odf}")
+                return Odf
+            
     def weight_update(self):
         print("Cool!")
 
@@ -58,4 +142,3 @@ class MathNN:
 
 mnn = MathNN()
 
- 
