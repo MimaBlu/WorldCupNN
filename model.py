@@ -186,7 +186,7 @@ class NNBetting:
     
 nn = NNBetting()
 sent = sentiment() 
-mnn = MathNN()  # Initialize MathNN with 3 nodes
+mnn = MathNN()
 
 if nn.game.empty:
     print("No matches today!")
@@ -225,3 +225,44 @@ for home, home_ss, away, away_ss, match_ss in potiental_games:
         nn1_output = (mnn.layer_calculate(parseteamL_matrix, nodes))
         print(f"nn1 output is as such {nn1_output}")
         #nn.backpropagate(parseteamL_matrix, nn1_output, 1) # our two functions to pull via chain rule : sigmoid and BCE
+
+
+
+
+# Three issues:
+
+# 1. nn1_output is a tuple layer_calculate is returning two values somehow. Should just return one sigmoid value.
+
+# 2. Gradient is outside the loop line 234 only runs once after the loop ends, using whatever parseteamL_matrix was last. It should be inside the loop per team.
+
+# 3. parseteamL_matrix defined twice lines 223-228 build a list, then line 229 overwrites it as an array. Just keep line 229, delete lines 223-228.
+
+# 4. y_predic = 0.5 is hardcoded — it should be the actual nn1_output from line 231.
+
+# The loop should look like:
+
+
+# 1. Line 20 — you're returning two values intentionally (relu output + raw dot product). But NN1 should end with sigmoid, not ReLU. 
+
+
+# return 1 / (1 + np.exp(-np.dot(self.weights, x)))
+# One value, sigmoid output between 0-1.
+
+# 2.  use np.array. Delete lines 223-228 (the list), keep only line 229.
+
+
+
+
+
+
+###         NN 2 Ideas for info 
+
+# Rolling 5-Game xG and xGA
+# - Expected Goals (xG) Created:
+# - xGA
+# - BTTS
+# - efficient attacking team (high 5-game xG) faces a 
+#   struggling defense (high 5-game xGA)
+# - League-Wide Goal Tendencies
+# - Split Goal Averages
+# - 

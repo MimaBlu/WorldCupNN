@@ -7,7 +7,7 @@ import ast
 
 class MathNN:
     def __init__(self, nodes=3):
-        self.bias = np.full(nodes, 0.1)
+        self.bias = np.full(nodes, 0.5)
 
     def sigmoid(self, x):
         sigmoid_func = 1 / (1 + np.exp(-x))
