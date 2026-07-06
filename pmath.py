@@ -1,45 +1,3 @@
-# old code         #df.append(row, ignore_index=True)
-        # if not os.path.exists("WeightNData.csv") or os.path.getsize("WeightNData.csv") == 0:
-        #     return None, None
-        # if os.path.exists("WeightNData.csv"):
-        #     df = pd.read_csv("WeightNData.csv")
-        #     wH = df[df["type"] == "weights1"].iloc[-1]["weights"]
-        #     wO = df[df["type"] == "weights2"].iloc[-1]["weights"]
-        #     if pd.isna(wH):
-        #         return None, None
-        #     if pd.isna(wO) and not pd.isna(wH):
-        #         return np.array(ast.literal_eval(wH)), None           
-        #     else: return np.array(ast.literal_eval(wH)), np.array(ast.literal_eval(wO))
-         # print(f"weights loaded: {wH} and {wO}")
-        # if wH is None:
-        #     print("new weights are being intialized for wH")
-        #     wH = self.weight_initialization()
-        #     np.savetxt("WeightOutput.csv", wH, delimiter=",")
-        # elif wO is None:
-        #     print("new weights are being intialized for wO")
-        #     wO = self.weight_initialization()
-        #     np.savetxt("WeightOutput.csv", wO, delimiter=",")
-        # g = mnn.relu(np.dot(wH, x))
-        # print(f"calculated g: {g}")
-        # output1 = mnn.sigmoid(g)
-        # print(f"calculated output: {output1}")
-        # return output1
-# if self.weights1 is None:
-        #     self.weights1 = np.random.uniform(-1, 1, size=3)
-        #     row = pd.DataFrame([{"type": "weights1", "weights": self.weights1.tolist()}])
-        #     write_header = not os.path.exists("WeightNData.csv") or os.path.getsize("WeightNData.csv") == 0
-        #     row.to_csv("WeightNData.csv", mode="a", header=write_header, index=False)
-        #     print(f"Weights initialized: {self.weights1} and {self.weights2}")
-        #     return self.weights1
-        
-        # if self.weights2 is None:
-        #     self.weights2 = np.random.uniform(-1, 1, size=3)
-        #     row = pd.DataFrame([{"type": "weights2", "weights": self.weights2.tolist()}])
-        #     write_header = not os.path.exists("WeightNData.csv") or os.path.getsize("WeightNData.csv") == 0
-        #     row.to_csv("WeightNData.csv", mode="a", header=write_header, index=False)
-        #     print(f"Weights initialized: {self.weights1} and {self.weights2}")
-        #     return self.weights2
-        
 import math
 import numpy as np 
 import random as rd
@@ -48,8 +6,8 @@ import os
 import ast
 
 class MathNN:
-    def __init__(self):
-        pass
+    def __init__(self, nodes=3):
+        self.bias = np.full(nodes, 0.1)
 
     def sigmoid(self, x):
         sigmoid_func = 1 / (1 + np.exp(-x))
@@ -63,7 +21,7 @@ class MathNN:
         matrix_of_rows = [ast.literal_eval(row_str) for row_str in weights['weights']]
         w = np.array(matrix_of_rows)    
         print(f"weight is {w}")
-        layer1 = self.relu(np.dot(w, matrix))
+        layer1 = self.relu(np.dot(w, matrix) + self.bias)
         print(f"layer1 is {layer1} and its length is {len(layer1)}")
         weights_O = mnn.load_weights((len(layer1) / nodes), 0)
         print(f"weights_O is {weights_O}")
@@ -145,4 +103,3 @@ class MathNN:
         return dw_gradient
 
 mnn = MathNN()
-
