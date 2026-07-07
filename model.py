@@ -162,8 +162,7 @@ class NNBetting:
             double_gameweek = 1
         else: 
             double_gameweek = -1
-
-
+            
         return {
             "gap_above":       gap_above,
             "gap_below":       gap_below,
