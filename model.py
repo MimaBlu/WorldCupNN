@@ -185,7 +185,7 @@ class NNBetting:
     
 nn = NNBetting()
 sent = sentiment() 
-mnn = MathNN()  # Initialize MathNN with 3 nodes
+mnn = MathNN()
 
 if nn.game.empty:
     print("No matches today!")
@@ -224,3 +224,15 @@ for home, home_ss, away, away_ss, match_ss in potiental_games:
         nn1_output = (mnn.layer_calculate(parseteamL_matrix, nodes))
         print(f"nn1 output is as such {nn1_output}")
         #nn.backpropagate(parseteamL_matrix, nn1_output, 1) # our two functions to pull via chain rule : sigmoid and BCE
+
+###         NN 2 Ideas for info 
+
+# Rolling 5-Game xG and xGA
+# - Expected Goals (xG) Created:
+# - xGA
+# - BTTS
+# - efficient attacking team (high 5-game xG) faces a 
+#   struggling defense (high 5-game xGA)
+# - League-Wide Goal Tendencies
+# - Split Goal Averages
+# - 
