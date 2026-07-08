@@ -73,6 +73,7 @@ class NNBetting:
         #self.team = self.pull_info(team)
         self.game = self.matches()
         self.PLdata = self.pull_league_data()
+        self.LR = 0.05
 
     def pull_league_data(self):
         r = requests.get(f"{base}/competitions/{comp}/standings", headers=headers)
@@ -185,8 +186,10 @@ class NNBetting:
 
     def backtest(self, csv):
         df = pd.read_csv(csv)
-        print(f"{len(df)} matches loaded")
+        q = len(df)
+        print(f"{q} matches loaded")
         for row in df.itertuples():
+            print("beginning new row")
             x = np.array([
                 row.Home_Team_Sentiment,
                 row.Away_Team_Sentiment,
@@ -195,8 +198,12 @@ class NNBetting:
                 row.Away_Availability,
             ])
             y_true = row.Post_Match_Intensity_Score
-            pred   = mnn.layer_calculate(x, len(x), 3)
+            pred, layer1, wO, wH, BefReluLayer1   = mnn.layer_calculate(x, len(x), 3)
             loss   = mnn.loss_function(pred, y_true)
+            print(f"results pulled: {y_true}, {pred}, {loss} ")
+            z = mnn.backpropagation(wO, pred, y_true, layer1, BefReluLayer1, x) 
+            print(z)
+
 nn  = NNBetting()
 sent= sentiment()
 mnn = MathNN()
@@ -243,7 +250,7 @@ elif con == "y":
         input_nodes = len(parseteamL_matrix)
         hidden_nodes = 3
         print(f"{home} vs {away} matrix: {parseteamL_matrix}")
-        nn1_output = (mnn.layer_calculate(parseteamL_matrix, input_nodes, hidden_nodes))
+        nn1_output, layer1 = (mnn.layer_calculate(parseteamL_matrix, input_nodes, hidden_nodes))
         print(f"nn1 output is as such {nn1_output}")
     # Intensity_Rating = pd.read_csv()
     # nn.backpropagate(nn1_output, input_nodes, Intensity_Rating) # our two functions to pull via chain rule : sigmoid and BCE

@@ -8,6 +8,7 @@ import ast
 class MathNN:
     def __init__(self, nodes=3):
         self.bias = np.full(nodes, 0.5)
+        self.LR = 0.05
 
     def sigmoid(self, x):
         sigmoid_func = 1 / (1 + np.exp(-x))
@@ -21,12 +22,13 @@ class MathNN:
         matrix_of_rows = [ast.literal_eval(row_str) for row_str in weights['weights']]
         w = np.array(matrix_of_rows)    
         print(f"weight is {w}")
-        layer1 = self.relu(np.dot(w, matrix) + self.bias)
+        BefReluLayer1 = np.dot(w, matrix)
+        layer1 = self.relu(BefReluLayer1 + self.bias)
         print(f"layer1 is {layer1} and its length is {len(layer1)}")
         weights_O = self.load_weights(len(layer1), len(layer1), 0)
         print(f"weights_O is {weights_O}")
         output = self.sigmoid(np.dot(weights_O, layer1))
-        return output 
+        return output, layer1, np.array(weights_O), w, BefReluLayer1
 
     def weight_initialization(self, hidden_nodes, input_nodes, x):
         if x == 1:
@@ -81,30 +83,32 @@ class MathNN:
                 print(f"Weights for output layer loaded successfully.{Odf}")
                 return ast.literal_eval(Odf['weightsO'].iloc[-1])
 
-    def weight_update(self):
-        print("Cool!")
+    def weight_update(self, wO, wH):
+        pass
 
     def forward(self, x):
         self.input = x
         return self.relu(np.dot(self.weights, x))
     
-    def backpropagation(self, nn1_output, hidden_nodes, Intensity):
-        wH = mnn.load_weights(hidden_nodes, 1)
-        wO = mnn.load_weights(hidden_nodes, 0)
-        gradO = mnn.gradient() 
-        gradH = mnn.gradient()
-
+    def backpropagation(self, wO, pred, hidden_nodes, y_true, layer1, BefReluLayer1, matrix):
+        gH, gO = mnn.gradient(wO, pred, y_true, layer1, BefReluLayer1, matrix)
+        wO = wO - (self.LR * gO)
+        wH = wH - (self.LR * gH)
+        try:
+            mnn.weights_update(wO, wH)
+            print("done!")
+        
 
 
     def loss_function(self, x_predic, y_true): ## will use a MSE loss function 
         BCE = -(y_true * np.log(x_predic) + (1 - y_true) * np.log(1 - x_predic))
         return BCE
     
-    def gradient(self, w, y_predic, y_true):
-        dsdx = (y_predic * (1 - y_predic))
-        dldx = ((y_predic - y_true) / (y_predic * (1 - y_predic)))
-        gradient_weight = dsdx * dldx
-        dw_gradient = (gradient_weight * w)
-        return dw_gradient
+    def gradient(self, wO, y_predic, y_true, layer1, BefReluLayer1, matrix):
+        Margin = y_predic - y_true
+        gO = Margin * layer1
+        blame = Margin * wO * (BefReluLayer1 > 0)
+        gH = np.outer(blame, matrix)
+        return gH, gO # blame might be bias grad
 
 mnn = MathNN()
