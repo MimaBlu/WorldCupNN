@@ -182,48 +182,73 @@ class NNBetting:
             "status": row["status"],
         } for row in matches if row["status"] != "FINISHED"])
         return match_data
-    
-nn = NNBetting()
-sent = sentiment() 
+
+    def backtest(self, csv):
+        df = pd.read_csv(csv)
+        print(f"{len(df)} matches loaded")
+        for row in df.itertuples():
+            x = np.array([
+                row.Home_Team_Sentiment,
+                row.Away_Team_Sentiment,
+                row.Pre_Match_Sentiment,
+                row.Home_Availability,
+                row.Away_Availability,
+            ])
+            y_true = row.Post_Match_Intensity_Score
+            pred   = mnn.layer_calculate(x, len(x), 3)
+            loss   = mnn.loss_function(pred, y_true)
+nn  = NNBetting()
+sent= sentiment()
 mnn = MathNN()
+con = input(f"would you like to test today real results? y/n").lower()
+if con == "n":
+    csv = input(f"which csv file would you like to test?")
+    nn.backtest(csv) # csv is in order of Home_Team_Sentiment,Away_Team_Sentiment,Pre_Match_Sentiment,Home_Availability,Away_Availability,Post_Match_Intensity_Score
 
-if nn.game.empty:
-    print("No matches today!")
-else: ## gather the data of new and media sentiment around each of the matches
-    for _, row in nn.game.iterrows():
-        home = row["home_team"]
-        away = row["away_team"]
-        all_around_ss = sentiment(home, away).gather_articles(home, away)
-        home_ss = sentiment(home).gather_articles(home)
-        away_ss = sentiment(away).gather_articles(away)
-        ssL.append((home, away, home_ss, away_ss, all_around_ss))
-        break
 
-    for home, away, home_ss, away_ss, match_ss in ssL: 
-        score = home_ss + away_ss
-        print(f"{home} vs {away}, sentiment: {score}")
-        if score >= 0:
-            potiental_games.append((home, home_ss, away, away_ss, match_ss)) 
+elif con == "y":
+    if nn.game.empty:
+        print("No matches today!")
+    else: ## gather the data of new and media sentiment around each of the matches
+        for _, row in nn.game.iterrows():
+            home = row["home_team"]
+            away = row["away_team"]
+            all_around_ss = sentiment(home, away).gather_articles(home, away)
+            home_ss = sentiment(home).gather_articles(home)
+            away_ss = sentiment(away).gather_articles(away)
+            ssL.append((home, away, home_ss, away_ss, all_around_ss))
+            break
 
-print(f"worthy games are as such and will be passed into the NN --> {potiental_games}")
+        for home, away, home_ss, away_ss, match_ss in ssL: 
+            score = home_ss + away_ss
+            print(f"{home} vs {away}, sentiment: {score}")
+            if score >= 0:
+                potiental_games.append((home, home_ss, away, away_ss, match_ss)) 
 
-for home, home_ss, away, away_ss, match_ss in potiental_games: 
-    fixture_id, home_avail, away_avail = nn.availability(home, away)
+    print(f"worthy games are as such and will be passed into the NN --> {potiental_games}")
 
-    if fixture_id is None:
-        print(f"No fixture found for {home} vs {away}")
-        continue
- 
-    for team, ss, avail in ((home, home_ss, home_avail), (away, away_ss, away_avail)):
-        stakes      = nn.stakes(team)
-        home_stakes = nn.stakes(home)
-        away_stakes = nn.stakes(away)
-        parseteamL_matrix = np.array([ss, match_ss, avail])
-        nodes = len(parseteamL_matrix)
-        print(f"{team} matrix: {parseteamL_matrix}")
-        nn1_output = (mnn.layer_calculate(parseteamL_matrix, nodes))
+    for home, home_ss, away, away_ss, match_ss in potiental_games: 
+        fixture_id, home_avail, away_avail = nn.availability(home, away)
+        if fixture_id is None:
+            print(f"No fixture found for {home} vs {away}")
+            continue
+        print("002")
+        parseteamL_matrix = np.array([
+            home_ss,
+            away_ss,
+            match_ss,
+            home_avail,
+            away_avail
+            ])
+        input_nodes = len(parseteamL_matrix)
+        hidden_nodes = 3
+        print(f"{home} vs {away} matrix: {parseteamL_matrix}")
+        nn1_output = (mnn.layer_calculate(parseteamL_matrix, input_nodes, hidden_nodes))
         print(f"nn1 output is as such {nn1_output}")
-        #nn.backpropagate(parseteamL_matrix, nn1_output, 1) # our two functions to pull via chain rule : sigmoid and BCE
+    # Intensity_Rating = pd.read_csv()
+    # nn.backpropagate(nn1_output, input_nodes, Intensity_Rating) # our two functions to pull via chain rule : sigmoid and BCE
+
+
 
 ###         NN 2 Ideas for info 
 
