@@ -1,0 +1,381 @@
+Date,Home_Team,Away_Team,Home_Team_Sentiment,Away_Team_Sentiment,Pre_Match_Sentiment,Home_Availability,Away_Availability,Post_Match_Intensity_Score
+2024-08-17,Aston Villa,Newcastle United,-0.052,0.698,0.323,0.85,0.94,0.7371
+2024-08-21,Tottenham Hotspur,Fulham,-0.188,-0.003,-0.095,0.84,0.79,0.4521
+2024-08-24,Bournemouth,Fulham,-0.162,-0.041,-0.102,0.77,0.82,0.6329
+2024-08-25,Liverpool,Crystal Palace,1.0,-0.092,0.454,0.98,0.98,0.5162
+2024-08-26,Liverpool,Ipswich Town,0.766,-0.8,-0.017,0.98,0.8,0.4013
+2024-08-30,Brentford,Leicester City,-0.484,-0.435,-0.46,0.83,0.86,0.6361
+2024-09-02,Bournemouth,Tottenham Hotspur,-0.403,-0.114,-0.259,0.81,0.91,0.5884
+2024-09-04,Leicester City,Fulham,-0.28,-0.162,-0.221,0.76,0.98,0.6629
+2024-09-07,West Ham United,Brighton,-0.602,0.246,-0.178,0.98,0.88,0.7289
+2024-09-09,Brentford,Bournemouth,-0.245,0.143,-0.051,0.65,0.95,0.6416
+2024-09-23,West Ham United,Fulham,-0.556,-0.267,-0.411,0.79,0.87,0.6363
+2024-09-25,Newcastle United,Southampton,0.212,-0.517,-0.153,0.84,0.65,0.4338
+2024-09-28,Fulham,Crystal Palace,-0.159,-0.19,-0.174,0.87,0.78,0.5179
+2024-09-30,Manchester United,West Ham United,0.607,-0.057,0.275,0.92,0.73,0.398
+2024-10-01,Ipswich Town,Brighton,-0.42,-0.123,-0.272,0.7,0.91,0.4837
+2024-10-02,Nottingham Forest,West Ham United,-0.278,-0.2,-0.239,0.72,0.87,0.5638
+2024-10-05,Wolverhampton Wanderers,Chelsea,-0.718,0.266,-0.226,0.74,0.87,0.4346
+2024-10-09,Bournemouth,Southampton,-0.29,-0.762,-0.526,0.88,0.76,0.4372
+2024-10-10,Brentford,Ipswich Town,-0.362,-0.27,-0.316,0.94,0.73,0.4352
+2024-10-13,Manchester City,Leicester City,0.133,0.052,0.093,0.87,0.89,0.5455
+2024-10-27,Nottingham Forest,Aston Villa,-0.503,-0.017,-0.26,0.83,0.75,0.5197
+2024-10-29,Brighton,Liverpool,0.098,0.772,0.435,0.88,0.97,0.7165
+2024-10-30,Bournemouth,Leicester City,0.204,-0.174,0.015,0.75,0.72,0.5773
+2024-11-02,Nottingham Forest,Brighton,-0.247,0.43,0.092,0.81,0.98,0.7097
+2024-11-05,Everton,Brighton,-0.513,0.291,-0.111,0.9,0.84,0.6125
+2024-11-09,Brighton,Bournemouth,-0.451,-0.15,-0.301,0.91,0.86,0.4824
+2024-11-11,Aston Villa,Tottenham Hotspur,-0.03,0.498,0.234,0.68,0.9,0.609
+2024-11-13,Aston Villa,Everton,-0.113,-0.322,-0.217,0.77,0.83,0.6411
+2024-11-15,Aston Villa,Leicester City,-0.472,-0.471,-0.472,0.88,0.73,0.4357
+2024-11-18,Nottingham Forest,Ipswich Town,-0.631,-0.769,-0.7,0.92,0.7,0.318
+2024-12-02,Chelsea,Crystal Palace,0.085,-0.484,-0.199,0.98,0.69,0.3958
+2024-12-05,Brighton,West Ham United,0.221,-0.402,-0.09,0.81,0.87,0.4119
+2024-12-07,West Ham United,Crystal Palace,-0.058,-0.174,-0.116,0.7,0.89,0.4723
+2024-12-10,Chelsea,Manchester United,0.208,0.361,0.285,0.69,0.94,0.6833
+2024-12-14,Everton,Liverpool,-0.28,1.0,0.36,0.84,0.96,0.5334
+2024-12-17,Arsenal,Nottingham Forest,0.494,-0.031,0.232,0.88,0.87,0.5482
+2024-12-20,Ipswich Town,Everton,-0.335,0.034,-0.151,0.83,0.83,0.6179
+2024-12-21,Manchester City,Brentford,0.714,-0.334,0.19,0.87,0.94,0.5728
+2024-12-25,Ipswich Town,Chelsea,-0.478,0.512,0.017,0.78,0.98,0.4757
+2024-12-26,Wolverhampton Wanderers,Newcastle United,-0.028,0.682,0.327,0.65,0.82,0.5165
+2025-01-09,Leicester City,Nottingham Forest,-0.153,-0.143,-0.148,0.91,0.94,0.6527
+2025-01-11,Tottenham Hotspur,Aston Villa,0.004,-0.199,-0.097,0.91,0.81,0.4788
+2025-01-13,Ipswich Town,Southampton,-0.8,-0.429,-0.615,0.74,0.74,0.4481
+2025-01-17,Manchester United,Liverpool,0.508,0.28,0.394,0.92,0.98,0.6643
+2025-01-20,Tottenham Hotspur,Crystal Palace,0.018,-0.52,-0.251,0.86,0.78,0.3785
+2025-01-21,Brighton,Crystal Palace,0.241,-0.21,0.016,0.93,0.89,0.5837
+2025-01-25,Manchester City,Aston Villa,0.718,0.134,0.426,0.92,0.8,0.5853
+2025-01-26,Southampton,Bournemouth,-0.503,-0.19,-0.347,0.67,0.84,0.5148
+2025-01-29,Manchester City,Chelsea,0.401,0.209,0.305,0.96,0.98,0.5404
+2025-01-30,Southampton,Fulham,-0.4,0.328,-0.036,0.71,0.86,0.571
+2025-02-13,Everton,Newcastle United,0.241,0.043,0.142,0.75,0.87,0.6436
+2025-02-17,Arsenal,Southampton,0.374,-0.236,0.069,0.79,0.95,0.4009
+2025-02-20,Manchester United,Bournemouth,0.794,0.431,0.613,0.98,0.75,0.6009
+2025-02-23,Tottenham Hotspur,Ipswich Town,-0.161,-0.242,-0.202,0.89,0.73,0.4449
+2025-02-27,Manchester United,Manchester City,0.775,0.617,0.696,0.98,0.85,0.8064
+2025-03-02,Tottenham Hotspur,Newcastle United,0.362,-0.079,0.141,0.98,0.87,0.6888
+2025-03-03,Wolverhampton Wanderers,Brighton,-0.535,0.274,-0.13,0.65,0.92,0.4894
+2025-03-05,Leicester City,Crystal Palace,0.291,-0.065,0.113,0.75,0.88,0.5816
+2025-03-09,Ipswich Town,West Ham United,-0.619,-0.261,-0.44,0.76,0.88,0.6297
+2025-03-10,Manchester United,Nottingham Forest,0.999,0.209,0.604,0.81,0.73,0.4625
+2025-03-24,Arsenal,Brentford,0.143,-0.214,-0.035,0.89,0.93,0.5476
+2025-03-27,Ipswich Town,Wolverhampton Wanderers,-0.698,-0.233,-0.465,0.82,0.73,0.5756
+2025-03-29,Fulham,Manchester United,0.05,0.541,0.295,0.91,0.96,0.6794
+2025-03-30,Everton,Aston Villa,-0.337,0.015,-0.161,0.79,0.82,0.5788
+2025-04-03,Aston Villa,Brentford,-0.203,-0.372,-0.288,0.79,0.94,0.5964
+2025-04-06,Ipswich Town,Liverpool,-0.67,0.53,-0.07,0.84,0.95,0.3993
+2025-04-10,West Ham United,Aston Villa,-0.374,-0.118,-0.246,0.74,0.74,0.5816
+2025-04-11,Everton,Arsenal,-0.736,0.733,-0.001,0.91,0.89,0.4847
+2025-04-13,Bournemouth,West Ham United,-0.063,-0.264,-0.163,0.81,0.85,0.6483
+2025-04-14,Arsenal,Manchester City,0.543,0.387,0.465,0.94,0.98,0.749
+2025-04-28,Fulham,Aston Villa,0.03,-0.079,-0.024,0.86,0.87,0.6512
+2025-04-29,Newcastle United,Leicester City,0.318,-0.432,-0.057,0.92,0.75,0.5281
+2025-05-02,Leicester City,Arsenal,0.044,0.83,0.437,0.73,0.93,0.5654
+2025-05-06,Arsenal,Ipswich Town,0.423,-0.8,-0.189,0.91,0.75,0.4799
+2025-05-07,Liverpool,Bournemouth,0.473,-0.365,0.054,0.86,0.73,0.3518
+2025-05-08,Southampton,Everton,-0.535,-0.19,-0.363,0.89,0.78,0.618
+2025-05-10,Southampton,Leicester City,-0.228,-0.329,-0.279,0.73,0.74,0.5437
+2025-05-12,Newcastle United,Nottingham Forest,0.189,0.283,0.236,0.87,0.88,0.5297
+2025-05-16,Wolverhampton Wanderers,West Ham United,-0.527,-0.306,-0.417,0.86,0.88,0.5077
+2025-05-20,Newcastle United,Arsenal,0.457,0.68,0.568,0.8,0.98,0.7656
+2025-06-03,Everton,Southampton,-0.13,-0.16,-0.145,0.85,0.81,0.4007
+2025-06-06,Manchester City,Newcastle United,0.079,0.153,0.116,0.91,0.98,0.5704
+2025-06-10,Southampton,Brighton,-0.623,0.456,-0.083,0.76,0.82,0.4087
+2025-06-12,Fulham,Wolverhampton Wanderers,-0.211,-0.585,-0.398,0.89,0.65,0.4766
+2025-06-16,Tottenham Hotspur,Brighton,0.048,0.253,0.151,0.97,0.84,0.6957
+2025-06-17,Ipswich Town,Leicester City,-0.8,-0.045,-0.423,0.72,0.73,0.4877
+2025-06-21,Ipswich Town,Nottingham Forest,-0.751,-0.751,-0.751,0.85,0.93,0.598
+2025-06-25,Leicester City,West Ham United,-0.037,-0.484,-0.261,0.81,0.82,0.5373
+2025-06-28,Manchester City,Everton,0.626,-0.345,0.141,0.98,0.65,0.4459
+2025-06-29,Everton,Leicester City,0.082,-0.007,0.037,0.76,0.95,0.6312
+2025-07-13,Manchester United,Fulham,0.325,-0.288,0.019,0.98,0.71,0.5014
+2025-07-16,Arsenal,Wolverhampton Wanderers,0.634,-0.309,0.162,0.86,0.86,0.543
+2025-07-18,Nottingham Forest,Manchester City,0.142,0.16,0.151,0.86,0.83,0.6127
+2025-07-22,Nottingham Forest,Southampton,0.036,-0.385,-0.175,0.98,0.89,0.5955
+2025-07-26,Brentford,Liverpool,-0.059,0.585,0.263,0.95,0.75,0.5577
+2025-07-28,Chelsea,Bournemouth,-0.003,-0.017,-0.01,0.98,0.83,0.5325
+2025-07-31,Bournemouth,Wolverhampton Wanderers,0.06,-0.476,-0.208,0.81,0.88,0.5456
+2025-08-01,Arsenal,Manchester United,0.785,0.804,0.794,0.89,0.88,0.8015
+2025-08-04,Bournemouth,Chelsea,0.034,0.149,0.091,0.86,0.96,0.6298
+2025-08-07,Brentford,Wolverhampton Wanderers,-0.032,-0.673,-0.353,0.79,0.83,0.4839
+2025-08-21,Leicester City,Newcastle United,0.412,-0.094,0.159,0.74,0.78,0.6897
+2025-08-22,Nottingham Forest,Everton,-0.274,0.075,-0.1,0.74,0.91,0.5989
+2025-08-26,Arsenal,Chelsea,0.162,-0.182,-0.01,0.87,0.86,0.5528
+2025-08-29,Newcastle United,Brighton,-0.01,0.302,0.146,0.98,0.98,0.7416
+2025-08-31,Aston Villa,Arsenal,0.147,0.223,0.185,0.78,0.98,0.6216
+2025-09-01,Brighton,Fulham,0.356,0.021,0.189,0.83,0.83,0.5118
+2025-09-05,Newcastle United,Brentford,-0.065,0.17,0.053,0.98,0.83,0.4692
+2025-09-06,Newcastle United,Wolverhampton Wanderers,-0.128,-0.383,-0.256,0.91,0.69,0.4541
+2025-09-08,West Ham United,Newcastle United,-0.299,0.655,0.178,0.9,0.91,0.7608
+2025-09-09,Crystal Palace,Fulham,-0.069,0.133,0.032,0.89,0.86,0.6316
+2025-09-23,Manchester City,Nottingham Forest,0.355,0.565,0.46,0.84,0.8,0.5423
+2025-09-24,Leicester City,Ipswich Town,-0.162,-0.409,-0.285,0.69,0.86,0.4384
+2025-09-27,Brighton,Nottingham Forest,0.241,-0.227,0.007,0.76,0.88,0.4133
+2025-09-29,Tottenham Hotspur,Bournemouth,0.21,0.441,0.326,0.97,0.78,0.543
+2025-10-01,Chelsea,Arsenal,0.049,0.441,0.245,0.94,0.98,0.7137
+2025-10-03,Tottenham Hotspur,Manchester United,0.089,0.682,0.386,0.81,0.77,0.6612
+2025-10-04,Wolverhampton Wanderers,Southampton,-0.681,-0.436,-0.559,0.89,0.8,0.6047
+2025-10-06,Ipswich Town,Manchester United,-0.77,0.59,-0.09,0.87,0.72,0.4267
+2025-10-08,Wolverhampton Wanderers,Fulham,-0.703,-0.321,-0.512,0.67,0.87,0.539
+2025-10-10,Chelsea,Nottingham Forest,-0.154,-0.525,-0.339,0.94,0.95,0.5686
+2025-10-24,Fulham,Manchester City,-0.491,0.605,0.057,0.71,0.98,0.4944
+2025-10-27,Bournemouth,Manchester City,-0.671,0.502,-0.085,0.73,0.74,0.3752
+2025-10-29,Ipswich Town,Fulham,-0.142,0.004,-0.069,0.81,0.85,0.5968
+2025-10-30,West Ham United,Bournemouth,-0.27,0.011,-0.129,0.82,0.71,0.578
+2025-11-02,Manchester United,Tottenham Hotspur,0.494,0.459,0.476,0.9,0.96,0.6528
+2025-11-04,Aston Villa,Crystal Palace,0.031,-0.192,-0.08,0.96,0.83,0.6631
+2025-11-06,Tottenham Hotspur,Liverpool,0.298,0.58,0.439,0.88,0.94,0.7612
+2025-11-09,Leicester City,Manchester United,-0.254,0.657,0.202,0.82,0.98,0.6353
+2025-11-11,Wolverhampton Wanderers,Everton,-0.255,0.268,0.007,0.65,0.9,0.6248
+2025-11-12,Chelsea,Aston Villa,0.021,-0.258,-0.119,0.97,0.84,0.4491
+2025-11-26,Liverpool,Newcastle United,0.73,-0.044,0.343,0.87,0.82,0.5253
+2025-11-27,Southampton,Ipswich Town,-0.526,-0.506,-0.516,0.88,0.83,0.5297
+2025-11-29,Wolverhampton Wanderers,Brentford,-0.779,-0.265,-0.522,0.84,0.82,0.6279
+2025-11-30,Crystal Palace,Arsenal,-0.364,0.417,0.026,0.82,0.98,0.5235
+2025-12-03,Nottingham Forest,Newcastle United,-0.211,-0.103,-0.157,0.98,0.76,0.574
+2025-12-05,Liverpool,Wolverhampton Wanderers,0.546,-0.137,0.205,0.98,0.84,0.53
+2025-12-08,Newcastle United,Manchester United,0.375,0.318,0.347,0.98,0.91,0.8052
+2025-12-09,Newcastle United,Liverpool,0.381,0.487,0.434,0.93,0.98,0.7665
+2025-12-11,Leicester City,Liverpool,0.183,0.552,0.367,0.84,0.96,0.6573
+2025-12-14,Ipswich Town,Manchester City,-0.575,0.439,-0.068,0.68,0.97,0.3932
+2025-12-28,Tottenham Hotspur,Wolverhampton Wanderers,-0.159,-0.8,-0.479,0.84,0.9,0.3675
+2025-12-29,Brighton,Manchester City,-0.218,0.436,0.109,0.78,0.84,0.6592
+2025-12-31,Ipswich Town,Bournemouth,-0.175,0.07,-0.053,0.73,0.75,0.5412
+2026-01-04,Brentford,Newcastle United,-0.749,0.223,-0.263,0.8,0.93,0.6808
+2026-01-05,Arsenal,West Ham United,0.085,-0.055,0.015,0.98,0.8,0.5303
+2026-01-06,Aston Villa,Southampton,0.013,-0.714,-0.351,0.85,0.78,0.5085
+2026-01-10,Wolverhampton Wanderers,Arsenal,-0.72,0.492,-0.114,0.84,0.85,0.4308
+2026-01-14,Leicester City,Aston Villa,0.012,-0.226,-0.107,0.72,0.89,0.5849
+2026-01-17,Chelsea,Brentford,0.151,0.17,0.16,0.84,0.87,0.4551
+2026-01-18,Tottenham Hotspur,Manchester City,0.104,0.839,0.471,0.81,0.98,0.7359
+2026-02-01,Fulham,Southampton,0.218,-0.709,-0.246,0.84,0.82,0.5314
+2026-02-05,Southampton,Newcastle United,-0.614,-0.126,-0.37,0.8,0.82,0.5283
+2026-02-07,Brentford,Crystal Palace,-0.006,0.143,0.068,0.68,0.93,0.6075
+2026-02-08,West Ham United,Brentford,-0.428,-0.153,-0.29,0.83,0.91,0.6553
+2026-02-11,Crystal Palace,Leicester City,-0.034,-0.177,-0.106,0.81,0.8,0.5155
+2026-02-15,Southampton,Brentford,-0.652,-0.36,-0.506,0.79,0.76,0.5599
+2026-02-16,Brentford,Manchester United,-0.026,0.847,0.411,0.9,0.95,0.6227
+2026-02-17,Crystal Palace,Tottenham Hotspur,-0.031,0.398,0.184,0.7,0.91,0.6637
+2026-02-21,Brentford,West Ham United,-0.344,-0.305,-0.324,0.7,0.84,0.4321
+2026-02-25,Ipswich Town,Tottenham Hotspur,-0.496,0.001,-0.248,0.8,0.91,0.4613
+2026-03-11,Bournemouth,Aston Villa,-0.322,-0.095,-0.209,0.83,0.77,0.57
+2026-03-15,Newcastle United,Ipswich Town,0.374,-0.66,-0.143,0.77,0.8,0.4584
+2026-03-16,Nottingham Forest,Liverpool,-0.012,0.775,0.381,0.76,0.87,0.5503
+2026-03-20,Leicester City,Manchester City,-0.236,0.41,0.087,0.88,0.94,0.6242
+2026-03-24,Brentford,Arsenal,0.097,0.984,0.54,0.87,0.91,0.5463
+2026-03-25,Southampton,Liverpool,-0.78,0.409,-0.185,0.9,0.93,0.4312
+2026-03-26,Liverpool,Nottingham Forest,0.294,-0.031,0.131,0.96,0.84,0.4607
+2026-03-29,Liverpool,Brentford,0.257,-0.377,-0.06,0.9,0.76,0.4856
+2026-03-31,Arsenal,Brighton,0.461,0.251,0.356,0.83,0.84,0.5901
+2026-04-01,Wolverhampton Wanderers,Nottingham Forest,-0.8,-0.273,-0.537,0.79,0.91,0.5806
+2026-04-15,Brighton,Brentford,0.288,-0.264,0.012,0.98,0.94,0.622
+2026-04-17,Bournemouth,Brentford,0.297,-0.112,0.093,0.96,0.78,0.6138
+2026-04-20,Brentford,Chelsea,-0.162,0.514,0.176,0.81,0.97,0.6941
+2026-04-23,Wolverhampton Wanderers,Manchester City,-0.436,0.482,0.023,0.96,0.71,0.4992
+2026-04-27,Fulham,Leicester City,-0.256,-0.221,-0.239,0.95,0.77,0.6537
+2026-04-30,Wolverhampton Wanderers,Bournemouth,-0.263,-0.319,-0.291,0.78,0.8,0.5765
+2026-05-04,Aston Villa,Manchester United,-0.089,0.312,0.111,0.77,0.84,0.5314
+2026-05-08,Crystal Palace,Liverpool,-0.282,0.515,0.117,0.94,0.89,0.599
+2026-05-09,Chelsea,West Ham United,-0.01,-0.256,-0.133,0.78,0.85,0.5082
+2026-05-10,Tottenham Hotspur,Arsenal,0.107,0.473,0.29,0.83,0.92,0.6647
+2026-05-24,Tottenham Hotspur,Nottingham Forest,0.11,-0.22,-0.055,0.86,0.83,0.4201
+2026-05-26,Tottenham Hotspur,West Ham United,0.178,-0.209,-0.016,0.74,0.94,0.5663
+2026-05-30,Manchester United,Aston Villa,0.838,-0.455,0.191,0.96,0.8,0.4936
+2026-06-03,West Ham United,Ipswich Town,-0.225,-0.751,-0.488,0.86,0.81,0.4501
+2026-06-05,Leicester City,Bournemouth,-0.696,-0.353,-0.524,0.88,0.76,0.5415
+2026-06-09,Manchester City,Crystal Palace,0.117,-0.369,-0.126,0.98,0.65,0.4122
+2026-06-12,Fulham,Ipswich Town,-0.048,-0.421,-0.235,0.81,0.76,0.4861
+2026-06-16,West Ham United,Liverpool,-0.22,0.578,0.179,0.85,0.98,0.6064
+2026-06-20,Fulham,Everton,-0.523,-0.509,-0.516,0.77,0.8,0.5726
+2026-06-24,Brighton,Tottenham Hotspur,0.27,0.291,0.28,0.89,0.78,0.6708
+2026-07-08,Manchester City,Fulham,0.717,0.32,0.519,0.94,0.65,0.5369
+2026-07-09,Bournemouth,Liverpool,0.11,0.424,0.267,0.98,0.93,0.6973
+2026-07-12,Manchester United,Leicester City,0.179,-0.716,-0.269,0.98,0.91,0.4746
+2026-07-16,Liverpool,Everton,0.646,-0.094,0.276,0.94,0.93,0.4667
+2026-07-19,Tottenham Hotspur,Leicester City,0.366,-0.381,-0.008,0.92,0.79,0.5032
+2026-07-22,Everton,Chelsea,-0.313,0.424,0.055,0.9,0.98,0.7646
+2026-07-25,Fulham,Tottenham Hotspur,-0.63,0.657,0.013,0.9,0.81,0.7094
+2026-07-27,Arsenal,Aston Villa,0.755,-0.529,0.113,0.86,0.88,0.4964
+2026-07-31,Crystal Palace,West Ham United,-0.107,-0.374,-0.241,0.85,0.73,0.5583
+2026-08-01,Chelsea,Ipswich Town,0.22,-0.676,-0.228,0.91,0.81,0.4258
+2026-08-15,Leicester City,Everton,0.099,0.03,0.064,0.98,0.81,0.5924
+2026-08-16,Aston Villa,Liverpool,-0.104,0.92,0.408,0.88,0.76,0.4882
+2026-08-17,Manchester United,Newcastle United,0.666,0.118,0.392,0.98,0.93,0.6325
+2026-08-18,West Ham United,Manchester City,0.018,0.476,0.247,0.93,0.98,0.6633
+2026-08-22,Nottingham Forest,Manchester United,-0.401,0.506,0.053,0.78,0.92,0.462
+2026-08-23,Aston Villa,Brighton,-0.221,-0.597,-0.409,0.88,0.85,0.6274
+2026-08-26,Wolverhampton Wanderers,Crystal Palace,-0.441,-0.282,-0.361,0.68,0.84,0.6049
+2026-08-28,Arsenal,Leicester City,0.631,0.031,0.331,0.89,0.92,0.4554
+2026-08-29,West Ham United,Tottenham Hotspur,-0.309,-0.402,-0.356,0.76,0.86,0.6358
+2026-09-01,Southampton,Manchester United,-0.8,0.501,-0.149,0.65,0.9,0.4412
+2026-09-15,Manchester City,Arsenal,1.0,0.797,0.898,0.98,0.86,0.8349
+2026-09-16,Chelsea,Fulham,-0.194,-0.082,-0.138,0.85,0.93,0.4922
+2026-09-20,Fulham,West Ham United,-0.03,0.074,0.022,0.76,0.91,0.6193
+2026-09-23,Brentford,Tottenham Hotspur,-0.385,0.02,-0.183,0.92,0.98,0.6541
+2026-09-27,Crystal Palace,Manchester United,0.03,0.412,0.221,0.91,0.96,0.5888
+2026-09-28,Ipswich Town,Crystal Palace,-0.505,-0.245,-0.375,0.65,0.84,0.5933
+2026-10-01,Chelsea,Liverpool,-0.041,0.707,0.333,0.88,0.96,0.7523
+2026-10-04,Newcastle United,Fulham,0.025,0.091,0.058,0.88,0.88,0.4559
+2026-10-07,Manchester United,Southampton,0.471,-0.382,0.045,0.93,0.8,0.4859
+2026-10-08,West Ham United,Arsenal,-0.445,0.237,-0.104,0.94,0.94,0.612
+2026-10-22,Ipswich Town,Arsenal,-0.333,0.47,0.068,0.71,0.92,0.437
+2026-10-24,Brighton,Everton,-0.044,-0.2,-0.122,0.86,0.91,0.5811
+2026-10-26,Brighton,Leicester City,0.578,0.17,0.374,0.69,0.75,0.4888
+2026-10-30,Chelsea,Leicester City,0.038,-0.097,-0.03,0.83,0.79,0.4913
+2026-11-01,Brighton,Newcastle United,-0.221,-0.056,-0.138,0.85,0.8,0.6122
+2026-11-02,Manchester City,Ipswich Town,1.0,-0.302,0.349,0.94,0.86,0.5899
+2026-11-05,West Ham United,Southampton,-0.404,-0.58,-0.492,0.89,0.79,0.452
+2026-11-08,Crystal Palace,Manchester City,0.066,0.642,0.354,0.93,0.8,0.6343
+2026-11-09,Leicester City,Wolverhampton Wanderers,-0.131,-0.8,-0.465,0.78,0.69,0.3026
+2026-11-12,Fulham,Liverpool,-0.258,0.771,0.257,0.75,0.88,0.4647
+2026-11-26,Chelsea,Tottenham Hotspur,-0.046,-0.205,-0.125,0.98,0.91,0.6853
+2026-11-28,West Ham United,Everton,-0.068,0.12,0.026,0.89,0.8,0.59
+2026-12-02,Manchester United,Wolverhampton Wanderers,0.117,-0.382,-0.133,0.9,0.78,0.4274
+2026-12-03,Brentford,Nottingham Forest,-0.244,-0.539,-0.392,0.85,0.84,0.5948
+2026-12-06,Chelsea,Wolverhampton Wanderers,-0.143,-0.667,-0.405,0.88,0.65,0.4009
+2026-12-07,Fulham,Nottingham Forest,-0.214,-0.017,-0.115,0.8,0.82,0.6068
+2026-12-09,Crystal Palace,Wolverhampton Wanderers,-0.274,-0.8,-0.537,0.82,0.75,0.4481
+2026-12-12,Crystal Palace,Everton,-0.075,-0.059,-0.067,0.89,0.78,0.6279
+2026-12-15,Bournemouth,Everton,-0.092,-0.359,-0.226,0.87,0.71,0.5795
+2026-12-18,Leicester City,Brentford,-0.407,-0.355,-0.381,0.81,0.82,0.5558
+2027-01-01,Manchester United,Everton,0.65,-0.198,0.226,0.87,0.76,0.5024
+2027-01-04,Arsenal,Liverpool,0.752,0.731,0.742,0.93,0.98,0.8008
+2027-01-05,Manchester United,Brentford,0.311,0.364,0.337,0.98,0.82,0.5961
+2027-01-07,Brentford,Manchester City,-0.004,0.879,0.438,0.91,0.98,0.6579
+2027-01-09,Liverpool,Aston Villa,0.534,-0.325,0.105,0.85,0.87,0.5333
+2027-01-13,Manchester United,Crystal Palace,-0.06,-0.281,-0.171,0.93,0.87,0.3895
+2027-01-14,Leicester City,Chelsea,-0.431,-0.199,-0.315,0.8,0.86,0.617
+2027-01-16,Arsenal,Crystal Palace,0.728,0.284,0.506,0.98,0.82,0.5434
+2027-01-17,Manchester City,Southampton,0.895,-0.757,0.069,0.93,0.78,0.4261
+2027-01-18,Everton,West Ham United,-0.119,-0.215,-0.167,0.87,0.78,0.6077
+2027-02-01,Newcastle United,Crystal Palace,0.628,-0.637,-0.004,0.91,0.86,0.5066
+2027-02-03,Liverpool,Manchester City,0.401,0.706,0.554,0.98,0.75,0.7021
+2027-02-07,Liverpool,Chelsea,0.359,0.607,0.483,0.88,0.78,0.4788
+2027-02-11,Ipswich Town,Aston Villa,-0.8,-0.33,-0.565,0.87,0.69,0.4999
+2027-02-15,Manchester City,Wolverhampton Wanderers,1.0,-0.8,0.1,0.81,0.8,0.3675
+2027-02-18,Crystal Palace,Brentford,-0.212,-0.24,-0.226,0.85,0.94,0.5899
+2027-02-20,Bournemouth,Ipswich Town,0.144,-0.522,-0.189,0.88,0.89,0.5645
+2027-02-23,Arsenal,Newcastle United,0.467,-0.192,0.138,0.95,0.98,0.5873
+2027-02-26,Crystal Palace,Nottingham Forest,-0.66,-0.208,-0.434,0.88,0.83,0.5392
+2027-03-01,Fulham,Newcastle United,-0.142,0.011,-0.065,0.65,0.97,0.6373
+2027-03-15,Liverpool,Manchester United,0.657,0.869,0.763,0.94,0.98,0.753
+2027-03-16,Aston Villa,Bournemouth,-0.12,-0.151,-0.136,0.72,0.85,0.623
+2027-03-17,Southampton,Arsenal,-0.8,0.333,-0.233,0.94,0.98,0.5086
+2027-03-19,Newcastle United,Chelsea,0.218,-0.123,0.047,0.82,0.8,0.572
+2027-03-21,Manchester United,Chelsea,0.867,0.351,0.609,0.98,0.76,0.5179
+2027-03-22,Manchester United,Ipswich Town,0.72,-0.55,0.085,0.98,0.75,0.5215
+2027-03-23,Everton,Crystal Palace,-0.269,-0.087,-0.178,0.79,0.8,0.4634
+2027-03-26,Leicester City,Tottenham Hotspur,-0.004,0.002,-0.001,0.76,0.96,0.6223
+2027-03-30,Tottenham Hotspur,Chelsea,0.209,0.228,0.218,0.86,0.91,0.7467
+2027-04-03,Manchester City,Liverpool,0.354,0.529,0.441,0.98,0.98,0.7785
+2027-04-17,Brentford,Everton,-0.695,-0.188,-0.441,0.98,0.75,0.5972
+2027-04-21,Liverpool,Southampton,0.214,-0.758,-0.272,0.97,0.72,0.4346
+2027-04-25,Nottingham Forest,Chelsea,-0.095,0.267,0.086,0.8,0.9,0.6811
+2027-04-29,Fulham,Chelsea,-0.324,0.154,-0.085,0.75,0.87,0.6685
+2027-05-02,Brighton,Ipswich Town,0.265,-0.547,-0.141,0.94,0.74,0.4997
+2027-05-04,Southampton,Chelsea,-0.489,-0.006,-0.248,0.79,0.9,0.4909
+2027-05-05,Nottingham Forest,Bournemouth,-0.16,0.353,0.097,0.8,0.77,0.5262
+2027-05-08,Brentford,Southampton,0.098,-0.8,-0.351,0.88,0.82,0.5319
+2027-05-12,Everton,Brentford,0.057,0.018,0.038,0.73,0.89,0.5374
+2027-05-13,Tottenham Hotspur,Everton,0.218,-0.238,-0.01,0.97,0.82,0.4908
+2027-05-27,Southampton,Nottingham Forest,-0.555,0.107,-0.224,0.82,0.76,0.5508
+2027-05-30,Newcastle United,Manchester City,0.519,0.562,0.54,0.92,0.98,0.8314
+2027-06-03,Tottenham Hotspur,Southampton,0.505,-0.336,0.084,0.94,0.75,0.3896
+2027-06-06,Liverpool,Fulham,0.545,-0.432,0.056,0.93,0.84,0.5225
+2027-06-07,Chelsea,Everton,0.44,-0.115,0.163,0.87,0.84,0.5876
+2027-06-09,Southampton,West Ham United,-0.8,-0.173,-0.486,0.76,0.72,0.5245
+2027-06-13,Crystal Palace,Chelsea,-0.368,0.168,-0.1,0.78,0.68,0.5638
+2027-06-14,Aston Villa,West Ham United,-0.768,0.334,-0.217,0.92,0.8,0.5894
+2027-06-15,Manchester City,Brighton,0.389,0.301,0.345,0.94,0.92,0.5221
+2027-06-17,Wolverhampton Wanderers,Leicester City,-0.385,-0.317,-0.351,0.86,0.67,0.5752
+2027-07-01,Everton,Nottingham Forest,-0.168,-0.436,-0.302,0.68,0.83,0.4614
+2027-07-04,Crystal Palace,Brighton,-0.051,0.292,0.12,0.75,0.94,0.5919
+2027-07-06,Arsenal,Tottenham Hotspur,0.632,0.144,0.388,0.85,0.94,0.5046
+2027-07-08,West Ham United,Manchester United,-0.009,0.396,0.193,0.89,0.81,0.5684
+2027-07-11,West Ham United,Chelsea,0.017,0.479,0.248,0.84,0.89,0.7094
+2027-07-14,Southampton,Tottenham Hotspur,-0.591,0.075,-0.258,0.83,0.73,0.4678
+2027-07-17,Liverpool,Arsenal,0.54,0.829,0.684,0.89,0.98,0.7267
+2027-07-18,Arsenal,Bournemouth,0.678,-0.23,0.224,0.93,0.74,0.4684
+2027-07-19,Nottingham Forest,Wolverhampton Wanderers,-0.425,-0.8,-0.612,0.85,0.91,0.3712
+2027-07-23,Bournemouth,Arsenal,0.117,0.356,0.237,0.9,0.96,0.6224
+2027-08-06,Newcastle United,Tottenham Hotspur,-0.04,-0.099,-0.07,0.98,0.86,0.6243
+2027-08-10,Brighton,Manchester United,-0.17,0.578,0.204,0.85,0.93,0.6626
+2027-08-12,Crystal Palace,Ipswich Town,-0.448,-0.8,-0.624,0.71,0.65,0.3863
+2027-08-14,Brighton,Chelsea,-0.023,0.328,0.153,0.88,0.72,0.5086
+2027-08-18,Bournemouth,Brighton,-0.159,-0.099,-0.129,0.81,0.82,0.5756
+2027-08-20,Everton,Bournemouth,-0.234,-0.097,-0.165,0.87,0.81,0.619
+2027-08-23,Chelsea,Newcastle United,0.529,0.059,0.294,0.97,0.76,0.6696
+2027-08-24,Chelsea,Manchester City,0.27,0.815,0.543,0.78,0.84,0.6905
+2027-08-28,Bournemouth,Manchester United,-0.126,0.329,0.102,0.79,0.98,0.625
+2027-08-29,Aston Villa,Manchester City,-0.395,0.344,-0.026,0.92,0.98,0.5129
+2027-09-12,Nottingham Forest,Crystal Palace,0.073,-0.316,-0.122,0.81,0.71,0.5758
+2027-09-16,Fulham,Brighton,0.124,-0.077,0.024,0.8,0.86,0.6055
+2027-09-17,Liverpool,Leicester City,0.419,-0.249,0.085,0.89,0.76,0.4108
+2027-09-21,Wolverhampton Wanderers,Manchester United,-0.602,0.546,-0.028,0.75,0.87,0.4394
+2027-09-22,Fulham,Arsenal,-0.12,1.0,0.44,0.84,0.98,0.6692
+2027-09-25,Liverpool,West Ham United,0.326,-0.569,-0.122,0.87,0.92,0.5349
+2027-09-29,Manchester City,Bournemouth,0.838,-0.139,0.349,0.8,0.81,0.3975
+2027-10-03,Leicester City,Brighton,-0.236,0.397,0.08,0.85,0.87,0.6299
+2027-10-07,Newcastle United,Aston Villa,0.375,-0.263,0.056,0.98,0.86,0.4791
+2027-10-10,Crystal Palace,Aston Villa,-0.4,-0.677,-0.538,0.79,0.91,0.4879
+2027-10-24,Southampton,Manchester City,-0.252,0.778,0.263,0.81,0.96,0.4676
+2027-10-25,Wolverhampton Wanderers,Liverpool,-0.183,0.364,0.091,0.9,0.9,0.5589
+2027-10-29,Southampton,Crystal Palace,-0.526,0.205,-0.16,0.72,0.75,0.5263
+2027-10-30,Liverpool,Brighton,0.619,-0.042,0.289,0.98,0.76,0.4781
+2027-11-02,Nottingham Forest,Arsenal,0.366,0.771,0.568,0.92,0.98,0.7095
+2027-11-04,Brentford,Brighton,-0.208,0.174,-0.017,0.74,0.75,0.6376
+2027-11-08,Crystal Palace,Newcastle United,0.277,0.182,0.229,0.8,0.96,0.6987
+2027-11-11,Bournemouth,Crystal Palace,-0.36,0.714,0.177,0.85,0.91,0.6666
+2027-11-12,Fulham,Brentford,0.328,0.149,0.239,0.86,0.79,0.6066
+2027-11-16,Nottingham Forest,Brentford,-0.489,0.031,-0.229,0.87,0.88,0.5772
+2027-11-30,Brighton,Arsenal,0.092,0.418,0.255,0.98,0.93,0.7321
+2027-12-01,Brighton,Aston Villa,0.017,0.273,0.145,0.88,0.89,0.5575
+2027-12-03,West Ham United,Nottingham Forest,-0.352,-0.109,-0.231,0.85,0.67,0.5967
+2027-12-07,Southampton,Wolverhampton Wanderers,-0.699,-0.8,-0.75,0.8,0.78,0.427
+2027-12-11,Nottingham Forest,Leicester City,-0.409,-0.054,-0.231,0.81,0.66,0.5268
+2027-12-12,Aston Villa,Wolverhampton Wanderers,-0.597,-0.766,-0.681,0.86,0.72,0.3092
+2027-12-16,West Ham United,Leicester City,0.009,-0.385,-0.188,0.84,0.65,0.4674
+2027-12-19,Leicester City,Southampton,-0.288,-0.526,-0.407,0.7,0.71,0.2933
+2027-12-22,Aston Villa,Nottingham Forest,-0.162,-0.164,-0.163,0.89,0.79,0.5989
+2027-12-24,Brentford,Aston Villa,-0.349,-0.158,-0.254,0.92,0.73,0.5773
+2028-01-07,Manchester City,Tottenham Hotspur,0.514,-0.241,0.136,0.98,0.86,0.4915
+2028-01-10,Crystal Palace,Southampton,0.098,-0.637,-0.27,0.8,0.73,0.3466
+2028-01-12,Aston Villa,Fulham,-0.159,-0.21,-0.185,0.94,0.81,0.6718
+2028-01-13,Brighton,Wolverhampton Wanderers,0.569,-0.797,-0.114,0.93,0.78,0.4826
+2028-01-14,Ipswich Town,Brentford,-0.204,-0.562,-0.383,0.74,0.9,0.6384
+2028-01-16,Liverpool,Tottenham Hotspur,0.823,0.268,0.546,0.88,0.76,0.6261
+2028-01-19,Manchester City,West Ham United,0.777,0.487,0.632,0.94,0.68,0.4341
+2028-01-22,Manchester City,Manchester United,0.314,0.852,0.583,0.87,0.86,0.7616
+2028-01-24,Everton,Manchester United,-0.438,0.55,0.056,0.84,0.82,0.5404
+2028-01-26,Nottingham Forest,Fulham,-0.466,-0.374,-0.42,0.75,0.83,0.5547
+2028-02-09,Arsenal,Everton,0.656,0.218,0.437,0.96,0.89,0.6153
+2028-02-10,Bournemouth,Nottingham Forest,-0.304,0.036,-0.134,0.79,0.86,0.5914
+2028-02-12,Manchester United,Brighton,0.356,0.434,0.395,0.98,0.84,0.6513
+2028-02-15,Tottenham Hotspur,Brentford,-0.203,-0.395,-0.299,0.79,0.86,0.5127
+2028-02-17,West Ham United,Wolverhampton Wanderers,-0.311,-0.572,-0.442,0.8,0.65,0.4118
+2028-02-19,Everton,Tottenham Hotspur,-0.297,0.124,-0.087,0.88,0.82,0.6571
+2028-02-21,Newcastle United,West Ham United,0.528,-0.256,0.136,0.94,0.83,0.5837
+2028-02-22,Aston Villa,Ipswich Town,-0.357,-0.8,-0.578,0.98,0.69,0.4378
+2028-02-24,Aston Villa,Chelsea,-0.416,-0.206,-0.311,0.77,0.82,0.5971
+2028-02-28,Everton,Fulham,-0.233,-0.293,-0.263,0.71,0.78,0.4944
+2028-03-13,Brentford,Fulham,-0.086,-0.034,-0.06,0.98,0.87,0.7171
+2028-03-17,Newcastle United,Everton,-0.078,-0.208,-0.143,0.81,0.75,0.4579
+2028-03-21,Wolverhampton Wanderers,Aston Villa,-0.8,-0.556,-0.678,0.71,0.85,0.5435
+2028-03-24,Arsenal,Fulham,1.0,0.05,0.525,0.98,0.77,0.5749
+2028-03-27,Fulham,Bournemouth,-0.27,-0.175,-0.223,0.84,0.82,0.6042
+2028-03-29,Brighton,Southampton,0.264,-0.479,-0.108,0.98,0.8,0.5362
+2028-04-02,Ipswich Town,Newcastle United,-0.8,0.071,-0.364,0.71,0.87,0.5111
+2028-04-03,Crystal Palace,Bournemouth,-0.278,-0.095,-0.187,0.78,0.9,0.5954
+2028-04-07,Everton,Wolverhampton Wanderers,-0.089,-0.351,-0.22,0.73,0.81,0.4682
+2028-04-11,Chelsea,Brighton,0.151,0.032,0.092,0.72,0.83,0.6454
+2028-04-25,Bournemouth,Newcastle United,-0.393,-0.119,-0.256,0.84,0.98,0.6197
+2028-04-28,Everton,Manchester City,0.12,0.763,0.442,0.88,0.91,0.608
+2028-05-01,Southampton,Aston Villa,-0.64,0.034,-0.303,0.65,0.98,0.6105
+2028-05-02,Newcastle United,Bournemouth,0.123,-0.016,0.054,0.93,0.84,0.5471
+2028-05-05,Nottingham Forest,Tottenham Hotspur,-0.635,0.107,-0.264,0.69,0.92,0.5913
+2028-05-06,Wolverhampton Wanderers,Ipswich Town,-0.798,-0.563,-0.681,0.76,0.68,0.4606
+2028-05-09,Everton,Ipswich Town,-0.345,-0.665,-0.505,0.81,0.81,0.4571
+2028-05-13,Manchester United,Arsenal,0.52,0.606,0.563,0.9,0.79,0.6579
+2028-05-17,Wolverhampton Wanderers,Tottenham Hotspur,-0.103,0.77,0.334,0.68,0.85,0.5345
+2028-05-18,Chelsea,Southampton,0.828,-0.61,0.109,0.89,0.65,0.3482

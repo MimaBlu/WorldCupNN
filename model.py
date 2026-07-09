@@ -189,7 +189,6 @@ class NNBetting:
         q = len(df)
         print(f"{q} matches loaded")
         for row in df.itertuples():
-            print("beginning new row")
             x = np.array([
                 row.Home_Team_Sentiment,
                 row.Away_Team_Sentiment,
@@ -200,9 +199,8 @@ class NNBetting:
             y_true = row.Post_Match_Intensity_Score
             pred, layer1, wO, wH, BefReluLayer1   = mnn.layer_calculate(x, len(x), 3)
             loss   = mnn.loss_function(pred, y_true)
-            print(f"results pulled: {y_true}, {pred}, {loss} ")
-            z = mnn.backpropagation(wO, pred, y_true, layer1, BefReluLayer1, x) 
-            print(z)
+            z, k = mnn.backpropagation(wO, wH, pred, y_true, layer1, BefReluLayer1, x) 
+
 
 nn  = NNBetting()
 sent= sentiment()
@@ -211,7 +209,7 @@ con = input(f"would you like to test today real results? y/n").lower()
 if con == "n":
     csv = input(f"which csv file would you like to test?")
     nn.backtest(csv) # csv is in order of Home_Team_Sentiment,Away_Team_Sentiment,Pre_Match_Sentiment,Home_Availability,Away_Availability,Post_Match_Intensity_Score
-
+    for epoch in range(50): 
 
 elif con == "y":
     if nn.game.empty:

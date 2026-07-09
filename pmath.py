@@ -21,12 +21,9 @@ class MathNN:
         weights = self.load_weights(hidden_nodes, input_nodes, 1)
         matrix_of_rows = [ast.literal_eval(row_str) for row_str in weights['weights']]
         w = np.array(matrix_of_rows)    
-        print(f"weight is {w}")
         BefReluLayer1 = np.dot(w, matrix)
         layer1 = self.relu(BefReluLayer1 + self.bias)
-        print(f"layer1 is {layer1} and its length is {len(layer1)}")
         weights_O = self.load_weights(len(layer1), len(layer1), 0)
-        print(f"weights_O is {weights_O}")
         output = self.sigmoid(np.dot(weights_O, layer1))
         return output, layer1, np.array(weights_O), w, BefReluLayer1
 
@@ -41,7 +38,6 @@ class MathNN:
             new_weights = np.random.uniform(-1, 1, size=hidden_nodes)
             row = pd.DataFrame([{"Otype": x, "weightsO": new_weights.tolist()}])
             row.to_csv("WeightOutput.csv", mode="w", header=True, index=False)
-            print(f"Weights initialized for output layer: {new_weights}")
             return new_weights
         
         else: 
@@ -53,12 +49,11 @@ class MathNN:
                 weights = pd.read_csv("WeightNData.csv")
             except FileNotFoundError:
                 weights = pd.DataFrame()
-            print(f"Loaded weights DataFrame: {weights}")
             if len(weights) != hidden_nodes:
                 print(f"Node count {hidden_nodes} does not match DataFrame length, renewing weights...")
                 return self.weight_initialization(hidden_nodes, input_nodes, 1)
             if len(ast.literal_eval(weights['weights'].iloc[0])) != input_nodes:
-                print(f"Input width changed, renewing weights...")
+                print( f"Input width changed, renewing weights...")
                 return self.weight_initialization(hidden_nodes, input_nodes, 1)
             else:
                 for i, row in weights.iterrows():
@@ -80,25 +75,24 @@ class MathNN:
                 w = self.weight_initialization(hidden_nodes, input_nodes, 0)
                 return w
             else:
-                print(f"Weights for output layer loaded successfully.{Odf}")
                 return ast.literal_eval(Odf['weightsO'].iloc[-1])
 
     def weight_update(self, wO, wH):
-        pass
+        rows = pd.DataFrame([{"node": i, "weights": wH[i].tolist()} for i in range(len(wH))])
+        rows.to_csv("WeightNData.csv", mode="w", header=True, index=False)
+        pd.DataFrame([{"Otype": 0, "weightsO": wO.tolist()}]).to_csv("WeightOutput.csv", mode="w", header=True, index=False)    
 
     def forward(self, x):
         self.input = x
         return self.relu(np.dot(self.weights, x))
     
-    def backpropagation(self, wO, pred, hidden_nodes, y_true, layer1, BefReluLayer1, matrix):
-        gH, gO = mnn.gradient(wO, pred, y_true, layer1, BefReluLayer1, matrix)
+    def backpropagation(self, wO, wH, pred, y_true, layer1, BefReluLayer1, matrix):
+        gH, gO, gB = mnn.gradient(wO, pred, y_true, layer1, BefReluLayer1, matrix)
+        self.bias = self.bias - (self.LR * gB)
         wO = wO - (self.LR * gO)
         wH = wH - (self.LR * gH)
-        try:
-            mnn.weights_update(wO, wH)
-            print("done!")
-        
-
+        mnn.weight_update(np.array(wO), np.array(wH))
+        return wO, wH
 
     def loss_function(self, x_predic, y_true): ## will use a MSE loss function 
         BCE = -(y_true * np.log(x_predic) + (1 - y_true) * np.log(1 - x_predic))
@@ -109,6 +103,6 @@ class MathNN:
         gO = Margin * layer1
         blame = Margin * wO * (BefReluLayer1 > 0)
         gH = np.outer(blame, matrix)
-        return gH, gO # blame might be bias grad
+        return gH, gO, blame 
 
 mnn = MathNN()
