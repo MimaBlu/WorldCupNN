@@ -8,7 +8,7 @@ import ast
 class MathNN:
     def __init__(self, nodes=3):
         self.bias = np.full(nodes, 0.5)
-        self.LR = 0.05
+        self.LR = 0.01
 
     def sigmoid(self, x):
         sigmoid_func = 1 / (1 + np.exp(-x))
@@ -61,8 +61,6 @@ class MathNN:
                         print(f"Row {i} has a missing 'node', renewing weight...")
                         new_df = self.weight_initialization(hidden_nodes, input_nodes, 1)
                         return new_df
-                    else:
-                        print(f"Node type '{row['node']}' found at row {i}, loading weight...")
                 return weights
             
         if x == 0:
@@ -92,9 +90,8 @@ class MathNN:
         wO = wO - (self.LR * gO)
         wH = wH - (self.LR * gH)
         mnn.weight_update(np.array(wO), np.array(wH))
-        return wO, wH
 
-    def loss_function(self, x_predic, y_true): ## will use a MSE loss function 
+    def loss_function(self, x_predic, y_true): ## will use a BCE loss function 
         BCE = -(y_true * np.log(x_predic) + (1 - y_true) * np.log(1 - x_predic))
         return BCE
     

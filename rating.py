@@ -60,9 +60,10 @@ class sentiment:
         r = requests.get(f"{url}", headers=headersnews)
         articles = r.json().get("articles", [])
         for article in articles:
+            if not article.get("description"):
+                continue
             score = self.analyze_sentiment(article["description"])
             ss += score["compound"]
-        print(f"ss is {ss}")
         return ss
 
     def analyze_sentiment(self, text):

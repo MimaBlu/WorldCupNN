@@ -46,7 +46,7 @@ from pmath import MathNN
 ## Variables 
 ssL = []
 potiental_games = []
-LR = 0.1
+LR = 0.01
 
 load_dotenv()
 token = os.getenv("footballdata")
@@ -73,7 +73,7 @@ class NNBetting:
         #self.team = self.pull_info(team)
         self.game = self.matches()
         self.PLdata = self.pull_league_data()
-        self.LR = 0.05
+        self.LR = 0.01
 
     def pull_league_data(self):
         r = requests.get(f"{base}/competitions/{comp}/standings", headers=headers)
@@ -188,28 +188,30 @@ class NNBetting:
         df = pd.read_csv(csv)
         q = len(df)
         print(f"{q} matches loaded")
-        for row in df.itertuples():
-            x = np.array([
-                row.Home_Team_Sentiment,
-                row.Away_Team_Sentiment,
-                row.Pre_Match_Sentiment,
-                row.Home_Availability,
-                row.Away_Availability,
-            ])
-            y_true = row.Post_Match_Intensity_Score
-            pred, layer1, wO, wH, BefReluLayer1   = mnn.layer_calculate(x, len(x), 3)
-            loss   = mnn.loss_function(pred, y_true)
-            z, k = mnn.backpropagation(wO, wH, pred, y_true, layer1, BefReluLayer1, x) 
-
-
-nn  = NNBetting()
+        for epoch in range(10): 
+            Mloss = []
+            for row in df.itertuples():
+                x = np.array([
+                    row.Home_Team_Sentiment,
+                    row.Away_Team_Sentiment,
+                    row.Pre_Match_Sentiment,
+                    row.Home_Availability,
+                    row.Away_Availability,
+                ])
+                y_true = row.Post_Match_Intensity_Score
+                pred, layer1, wO, wH, BefReluLayer1 = mnn.layer_calculate(x, len(x), 3)
+                mnn.backpropagation(wO, wH, pred, y_true, layer1, BefReluLayer1, x) 
+                loss = mnn.loss_function(pred, y_true)
+                Mloss.append(loss)
+            print(f"time went {epoch}: mean of change{np.mean(Mloss):.5f}"
+                  )
+nn = NNBetting()
 sent= sentiment()
 mnn = MathNN()
 con = input(f"would you like to test today real results? y/n").lower()
 if con == "n":
     csv = input(f"which csv file would you like to test?")
     nn.backtest(csv) # csv is in order of Home_Team_Sentiment,Away_Team_Sentiment,Pre_Match_Sentiment,Home_Availability,Away_Availability,Post_Match_Intensity_Score
-    for epoch in range(50): 
 
 elif con == "y":
     if nn.game.empty:
@@ -239,16 +241,16 @@ elif con == "y":
             continue
         print("002")
         parseteamL_matrix = np.array([
-            home_ss,
-            away_ss,
-            match_ss,
+            np.tanh(home_ss / 10),
+            np.tanh(away_ss / 10),
+            np.tanh(match_ss / 10),
             home_avail,
             away_avail
             ])
         input_nodes = len(parseteamL_matrix)
         hidden_nodes = 3
         print(f"{home} vs {away} matrix: {parseteamL_matrix}")
-        nn1_output, layer1 = (mnn.layer_calculate(parseteamL_matrix, input_nodes, hidden_nodes))
+        nn1_output, layer1, wO, w, brl = (mnn.layer_calculate(parseteamL_matrix, input_nodes, hidden_nodes))
         print(f"nn1 output is as such {nn1_output}")
     # Intensity_Rating = pd.read_csv()
     # nn.backpropagate(nn1_output, input_nodes, Intensity_Rating) # our two functions to pull via chain rule : sigmoid and BCE

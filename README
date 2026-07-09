@@ -3,13 +3,21 @@
 Unfortunatly node 1 is dead, as a result I learned about the gradient on the Bias 
 
 
+First Precidiction :
+France vs Morocco nn1 output is as such 0.7426017546761897
+therefore pre-match ~ 3 hours with nn1 the odds are 74% of high intensity 
+maybe xG > 2.5 for the match ~ 60%
+
+Post-Match Results :
+
+
 
 
 
 
 weight is [[ 0.3913384  -0.93880473  0.88385034  0.13416682  0.27962602]
- [ 0.42032869  0.5759847  -0.83731941 -0.25459537 -0.93448174]
- [-0.82194875 -0.14514035 -0.32609663 -0.83685811  0.5135287 ]]
+          [ 0.42032869  0.5759847  -0.83731941 -0.25459537 -0.93448174]
+          [-0.82194875 -0.14514035 -0.32609663 -0.83685811  0.5135287 ]]
 layer1 is [1.12167912 0.         0.        ] and its length is 3
 Weights for output layer loaded successfully.   Otype                                           weightsO
 0      0  [0.2763673789770432, 0.29287126730550317, 0.40...
