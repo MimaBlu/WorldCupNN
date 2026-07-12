@@ -203,9 +203,15 @@ class NNBetting:
                 mnn.backpropagation(wO, wH, pred, y_true, layer1, BefReluLayer1, x) 
                 loss = mnn.loss_function(pred, y_true)
                 Mloss.append(loss)
-            print(f"time went {epoch}: mean of change{np.mean(Mloss):.5f}"
-                  )
-nn = NNBetting()
+            print(f"time went {epoch}: mean of change{np.mean(Mloss):.5f}")
+
+    def Gather_Info(self, home, away):
+        
+        return xG, xGA, BTTS, eat, sd, goal_tendencies, splitGA
+
+
+
+nn =  NNBetting()
 sent= sentiment()
 mnn = MathNN()
 con = input(f"would you like to test today real results? y/n").lower()
@@ -252,9 +258,13 @@ elif con == "y":
         print(f"{home} vs {away} matrix: {parseteamL_matrix}")
         nn1_output, layer1, wO, w, brl = (mnn.layer_calculate(parseteamL_matrix, input_nodes, hidden_nodes))
         print(f"nn1 output is as such {nn1_output}")
-    # Intensity_Rating = pd.read_csv()
-    # nn.backpropagate(nn1_output, input_nodes, Intensity_Rating) # our two functions to pull via chain rule : sigmoid and BCE
+        if 1 >= nn1_output >= 0:
+            Pl_df = nn.pull_league_data()
+            xG, xGA, BTTS, eat, sd, goal_tendencies, splitGA = nn.Gather_Info(home, away) ## 7 outputs 
 
+
+        else:
+            print(f"nn1 output error! --> {nn1_output}")
 
 
 ###         NN 2 Ideas for info 
