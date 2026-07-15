@@ -1,0 +1,20 @@
+# Ignore the virtual environment
+senv/
+venv/
+env/
+
+# Ignore Python cache and compiled files
+__pycache__/
+*.pyc
+
+# Ignore data, dataset weights, and large model files
+*.h5
+*.keras
+*.pt
+*.pth
+*.csv
+*.json
+!requirements.json # (Optional: keep if it's a config file)
+
+# Ignore environment variables / API keys for sports data
+.env
