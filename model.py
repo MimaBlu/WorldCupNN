@@ -34,6 +34,7 @@
 #         return fixture_id, home_avail, away_avail
 
 import os
+import time
 import requests
 from dotenv import load_dotenv
 import json
@@ -144,11 +145,10 @@ class NNBetting:
         gap_below  = int(points - self.PLdata.iloc[pos]["points"]) if pos < 20 else 99
         games_left = season_games - played
 
-        gap_above  = float(np.tanh(-gap_above / 5))   # small gap = hungry to climb → near 1
-        gap_below  = float(np.tanh(-gap_below / 5))   # small gap = scared of dropping → near 1
+        gap_above  = float(np.tanh(-gap_above / 5))   
+        gap_below  = float(np.tanh(-gap_below / 5))   
         games_left = round(1 / games_left, 4) if games_left > 0 else 1.0
 
-        # check if team has another match this week
         team_id    = row["id"]
         week_start = datetime.strptime(date, "%Y-%m-%d")
         week_end   = week_start + timedelta(days=6)
@@ -184,6 +184,69 @@ class NNBetting:
         } for row in matches if row["status"] != "FINISHED"])
         return match_data
 
+    def gather_info(self, seasons):
+        
+        rows = []
+        for season in seasons:
+            r = requests.get(f"{base}/competitions/PL/matches", headers=headers, params={"season": season, "status": "FINISHED"})
+            matches = r.json().get("matches", [])
+            print(f"season {season} has {len(matches)} matches")
+            matches.sort(key=lambda m: m["utcDate"])
+
+            history = {}       
+            league_goals = []  
+
+            for m in matches:
+                home = m["homeTeam"]["name"]
+                away = m["awayTeam"]["name"]
+                hg   = m["score"]["fullTime"]["home"]
+                ag   = m["score"]["fullTime"]["away"]
+                if home not in history:
+                    history[home] = []
+                if away not in history:
+                    history[away] = []
+
+                home_past = history[home]
+                away_past = history[away]
+
+                if len(home_past) >= 5 and len(away_past) >= 5:
+                    home_gf5   = np.mean([g[0] for g in home_past[-5:]])
+                    home_ga5   = np.mean([g[1] for g in home_past[-5:]])
+                    home_btts5 = np.mean([g[2] for g in home_past[-5:]])
+                    away_gf5   = np.mean([g[0] for g in away_past[-5:]])
+                    away_ga5   = np.mean([g[1] for g in away_past[-5:]])
+                    away_btts5 = np.mean([g[2] for g in away_past[-5:]])
+                    league_avg = np.mean(league_goals)
+                    over25 = 1 if hg + ag > 2.5 else 0
+                    rows.append({
+                        "Date":       m["utcDate"][:10],
+                        "Home_Team":  home,
+                        "Away_Team":  away,
+                        "NN1_Output": 0.5,   
+                        "Home_GF5":   round(float(np.tanh(home_gf5 / 2)), 4),
+                        "Home_GA5":   round(float(np.tanh(home_ga5 / 2)), 4),
+                        "Away_GF5":   round(float(np.tanh(away_gf5 / 2)), 4),
+                        "Away_GA5":   round(float(np.tanh(away_ga5 / 2)), 4),
+                        "Home_BTTS5": round(home_btts5, 4),
+                        "Away_BTTS5": round(away_btts5, 4),
+                        "League_Avg": round(float(np.tanh(league_avg / 2)), 4),
+                        "Over25":     over25,
+                    })
+
+              
+                btts = 1 if hg > 0 and ag > 0 else 0
+                history[home].append((hg, ag, btts))
+                history[away].append((ag, hg, btts))
+                league_goals.append(hg + ag)
+            time.sleep(7) 
+
+        data = pd.DataFrame(rows)
+        data.to_csv("nn2_train.csv", index=False)
+        over_rate = data["Over25"].mean()
+        print(f"nn2_train.csv written with {len(data)} matches")
+        print(f"over 2.5 rate is {over_rate:.3f}  baseline to beat")
+        return data, over_rate, rows
+
     def backtest(self, csv):
         df = pd.read_csv(csv)
         q = len(df)
@@ -204,12 +267,6 @@ class NNBetting:
                 loss = mnn.loss_function(pred, y_true)
                 Mloss.append(loss)
             print(f"time went {epoch}: mean of change{np.mean(Mloss):.5f}")
-
-    def Gather_Info(self, home, away):
-        
-        return xG, xGA, BTTS, eat, sd, goal_tendencies, splitGA
-
-
 
 nn =  NNBetting()
 sent= sentiment()
@@ -260,7 +317,7 @@ elif con == "y":
         print(f"nn1 output is as such {nn1_output}")
         if 1 >= nn1_output >= 0:
             Pl_df = nn.pull_league_data()
-            xG, xGA, BTTS, eat, sd, goal_tendencies, splitGA = nn.Gather_Info(home, away) ## 7 outputs 
+            xG, xGA, BTTS, eat, sd, goal_tendencies, splitGA = nn.gather_info(home, away) ## 7 outputs 
 
 
         else:
@@ -273,8 +330,4 @@ elif con == "y":
 # - Expected Goals (xG) Created:
 # - xGA
 # - BTTS
-# - efficient attacking team (high 5-game xG) faces a 
-#   struggling defense (high 5-game xGA)
-# - League-Wide Goal Tendencies
-# - Split Goal Averages
-# - 
+# - efficient 
