@@ -1,28 +1,42 @@
- The lines from  ln 10 - 550 is the very first results of training this model 
+Structure of the Algorthim 
+  | 
+Model
+|
+|--(Data collection & API)
+|   |
+|   |
+|   |
+|   |
+|
+|
+|
+|
+|
 
-Unfortunatly node 1 is dead, as a result I learned about the gradient on the Bias 
 
-
-First Precidiction :
+--- First Precidiction :
 France vs Morocco nn1 output is as such 0.7426017546761897
 therefore pre-match ~ 3 hours with nn1 the odds are 74% of high intensity 
 maybe xG > 2.5 for the match ~ 60%
 
 Post-Match Results :
-France v Morocco was really a 2-0 with some very interesting chances that should've been scored 
+France v Morocco was really a 2-0 with some very interesting chances that should've been scored
+but is and example of the risk and complexity of this task 
 
 
 
-
-Second prediction:
+--- Second prediction:
 nn1 output is as such 0.8161996390313268 
-predicted another intense match more so then spain vs 
+predicted another intense match more so then spain vs France
 
 Post-Match Results: 
-0-2 Close we need to develop nn2 to fully see results 
+0-2 Close, I wonder if the API from british media is over influencing eurpoean team capbalitity.
+Also is it determining pure offensive ablilty and undermining overly defensive teams.
 
 
-
+From here on out is the very first results of training this model.
+ Unfortunatly node 1 is dead. I need a solution. 
+ 
 
 
 weight is [[ 0.3913384  -0.93880473  0.88385034  0.13416682  0.27962602]
