@@ -1,3 +1,8 @@
+# Dev log (original notes)
+
+My working notes while building and training the network, kept exactly as written (June–October 2026). The raw weight dumps are the first training runs, including the one where I found the dead nodes.
+
+```
 Structure of the Algorthim 
   | 
 Model
@@ -591,3 +596,4 @@ done!
 [0.32981518 0.29287127 0.38058003] [[ 0.41345776 -0.92622188  0.90120318  0.13814607  0.28358564]
  [ 0.42032869  0.5759847  -0.83731941 -0.25459537 -0.93448174]
  [-0.8195628  -0.14361674 -0.32414186 -0.84366473  0.50
+```
