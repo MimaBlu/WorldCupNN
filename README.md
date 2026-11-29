@@ -4,7 +4,7 @@ A two-stage neural network I built from scratch in Python (no ML libraries). It 
 
 # Important :
 
-Full build notes and training output: [`DEVLOG.md`](DEVLOG.md) along with issues I encountered responses
+Full build notes and training output: [`DEVLOG.md`](DEVLOG.md) along with issues I encountered responses. Dead-node can be seen in the Matrices.
 
 ## How it works
 
@@ -28,6 +28,6 @@ Paused since fall 2026 (school, community college, college applications, and wor
 
 ```bash
 pip install numpy pandas requests python-dotenv vaderSentiment
-# put your own keys in a .env file: footballdata=..., footballapi=... (my old ones are just that... Old)
+# put your own keys in a .env file: footballdata=..., footballapi=... 
 python model.py
 ```
